@@ -1,0 +1,2121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual da Oficina Poty</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--accent:#2e86ab;--alert:#e74c3c;--ok:#27ae60;--warn:#f39c12;--line:#dfe3e8;--soft:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--fg);background:var(--bg);line-height:1.55}
+.page{max-width:900px;margin:0 auto;padding:32px 28px}
+.capa{min-height:92vh;display:flex;flex-direction:column;justify-content:center;border-bottom:6px solid var(--accent)}
+.capa h1{font-size:44px;line-height:1.1;margin:0 0 8px;letter-spacing:-.5px}
+.capa .sub{font-size:20px;color:var(--accent);font-weight:600;margin-bottom:28px}
+.capa dl{display:grid;grid-template-columns:170px 1fr;gap:6px 16px;font-size:15px;margin:0}
+.capa dt{color:#6b7280}
+.capa dd{margin:0;font-weight:600}
+.tag{display:inline-block;background:var(--accent);color:#fff;padding:4px 12px;border-radius:3px;font-size:12px;
+     letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+h1{font-size:28px;border-bottom:3px solid var(--accent);padding-bottom:8px;margin-top:0}
+h2{font-size:21px;margin-top:34px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:5px}
+h3{font-size:17px;margin-top:24px}
+h4{font-size:15px;margin-top:18px;color:#4b5563}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px}
+th{background:var(--soft);text-align:left;font-weight:700;border-bottom:2px solid var(--accent)}
+th,td{padding:7px 9px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#fafbfc}
+code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:13px}
+pre{background:var(--soft);border-left:4px solid var(--accent);padding:14px 16px;overflow-x:auto;
+    font-size:12.5px;line-height:1.45;border-radius:0 4px 4px 0}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--warn);background:#fffbf2;margin:16px 0;padding:10px 16px}
+blockquote p{margin:4px 0}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+a{color:var(--accent)}
+.sec{page-break-before:always;border-top:1px solid var(--line)}
+.toc ol{font-size:16px;line-height:2}
+.poster{page-break-before:always;text-align:center;padding-top:60px}
+.poster h1{font-size:38px;border:0}
+.poster .regras{list-style:none;padding:0;max-width:760px;margin:30px auto;text-align:left}
+.poster .regras li{font-size:21px;font-weight:700;padding:14px 20px;margin:10px 0;background:var(--soft);
+                   border-left:8px solid var(--accent);border-radius:0 5px 5px 0}
+.poster .num{color:var(--accent);margin-right:12px}
+.rodape{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#6b7280;
+        display:flex;justify-content:space-between}
+@media print{
+  body{font-size:11.5pt}
+  .page{max-width:none;padding:0 8mm}
+  .sec,.poster{page-break-before:always}
+  table,pre,blockquote{page-break-inside:avoid}
+  h2,h3{page-break-after:avoid}
+  a{color:var(--fg);text-decoration:none}
+  @page{size:A4;margin:14mm 10mm}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="capa">
+    <span class="tag">Manual Operacional</span>
+    <h1>Oficina Poty</h1>
+    <div class="sub">Plano de ação, procedimentos e conduta</div>
+    <dl>
+      <dt>Cliente</dt><dd>Construtora Poty</dd>
+      <dt>Elaboração</dt><dd>K Soluções Comerciais</dd>
+      <dt>Versão</dt><dd>1.0</dd>
+      <dt>Escopo</dt><dd>Oficina central, frota rodoviária e linha amarela</dd>
+      <dt>Revisão</dt><dd>Trimestral</dd>
+    </dl>
+  </section>
+
+  <section class="sec toc">
+    <h1>Conteúdo</h1>
+    <ol><li>Plano de Ação</li><li>POP-01 Mecânico</li><li>POP-02 PCM</li><li>POP-03 Engenharia</li><li>POP-04 Auxiliar e Almoxarifado</li><li>Código de Conduta</li><li>Indicadores e Ritual de Gestão</li><li>Formulários e Checklists</li><li>Cronograma 90 dias</li></ol>
+    <p>Impressão: abra no navegador e use <strong>Ctrl+P → Salvar como PDF</strong> (A4, margens padrão).
+    Os formulários da seção de checklists foram desenhados para impressão em folha avulsa.</p>
+  </section>
+
+  <section class="sec"><h1 id="plano-de-acao-oficina-poty">PLANO DE AÇÃO — OFICINA POTY</h1>
+<p><strong>Cliente:</strong> Construtora Poty
+<strong>Elaboração:</strong> K Soluções Comerciais
+<strong>Versão:</strong> 1.0 | <strong>Vigência:</strong> revisão trimestral
+<strong>Escopo:</strong> oficina central, frota rodoviária e linha amarela, equipe própria e apoio</p>
+<hr />
+<h2 id="0-premissas-do-diagnostico">0. Premissas do diagnóstico</h2>
+<p>Este plano assume o cenário típico encontrado na oficina hoje. Se algum item já estiver
+resolvido, marque como concluído e siga para o próximo — não retrabalhe.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Premissa</th>
+<th>Consequência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Manutenção majoritariamente <strong>corretiva</strong> (quebra → conserto)</td>
+<td>Custo alto, disponibilidade baixa, sem previsibilidade</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><strong>OS aberta e não fechada</strong>, ou serviço feito sem OS</td>
+<td>Não existe histórico confiável por equipamento</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><strong>PCM informal</strong> — plano de preventiva na cabeça de uma pessoa</td>
+<td>Preventiva perde para a urgência do dia</td>
+</tr>
+<tr>
+<td>P4</td>
+<td><strong>Sem indicador</strong> de disponibilidade, MTBF, MTTR ou backlog</td>
+<td>Não se gerencia o que não se mede</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Almoxarifado <strong>sem controle de saída vinculado à OS</strong></td>
+<td>Peça some, custo não chega no equipamento</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Comportamento reativo: <strong>quem grita mais alto é atendido primeiro</strong></td>
+<td>Prioridade definida por pressão, não por criticidade</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Enquadramento:</strong> os pontos P1–P6 são falha de <strong>governança</strong>, não falha técnica.
+A equipe sabe consertar. O que falta é rotina, registro e cobrança.</p>
+</blockquote>
+<hr />
+<h2 id="1-objetivo">1. Objetivo</h2>
+<p>Transformar a oficina de <strong>centro de conserto</strong> em <strong>centro de disponibilidade</strong>:
+o equipamento certo, funcionando, no dia em que a obra precisa dele.</p>
+<h2 id="2-metas-90-dias">2. Metas (90 dias)</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Hoje (referência)</th>
+<th>Meta 90 dias</th>
+<th>Meta 180 dias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disponibilidade física da frota</td>
+<td>não medido</td>
+<td>≥ 88%</td>
+<td>≥ 92%</td>
+</tr>
+<tr>
+<td>% de OS preventivas sobre o total</td>
+<td>&lt; 20%</td>
+<td>≥ 50%</td>
+<td>≥ 70%</td>
+</tr>
+<tr>
+<td>Cumprimento do plano preventivo (PMP)</td>
+<td>não medido</td>
+<td>≥ 80%</td>
+<td>≥ 90%</td>
+</tr>
+<tr>
+<td>MTTR (tempo médio de reparo)</td>
+<td>não medido</td>
+<td>≤ 8 h</td>
+<td>≤ 6 h</td>
+</tr>
+<tr>
+<td>Backlog de OS abertas &gt; 15 dias</td>
+<td>desconhecido</td>
+<td>≤ 10 OS</td>
+<td>≤ 5 OS</td>
+</tr>
+<tr>
+<td>Retrabalho (mesma falha em ≤ 30 dias)</td>
+<td>não medido</td>
+<td>≤ 8%</td>
+<td>≤ 5%</td>
+</tr>
+<tr>
+<td>OS com apontamento de peça e mão de obra</td>
+<td>&lt; 50%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Checklist diário do operador entregue</td>
+<td>esporádico</td>
+<td>≥ 95%</td>
+<td>≥ 98%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fórmulas oficiais (ABNT NBR 5462):</strong></p>
+<pre><code>MTBF = horas trabalhadas do equipamento / nº de falhas
+MTTR = horas de parada em reparo / nº de reparos
+Disponibilidade = MTBF / (MTBF + MTTR) × 100
+PMP = OS preventivas executadas no prazo / OS preventivas programadas × 100
+</code></pre>
+<hr />
+<h2 id="3-estrutura-e-responsabilidades-raci">3. Estrutura e responsabilidades (RACI)</h2>
+<table>
+<thead>
+<tr>
+<th>Atividade</th>
+<th>Encarregado Oficina</th>
+<th>PCM</th>
+<th>Engenharia</th>
+<th>Mecânico</th>
+<th>Auxiliar/Almox.</th>
+<th>Operador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checklist diário do equipamento</td>
+<td>I</td>
+<td>I</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>R</strong></td>
+</tr>
+<tr>
+<td>Abertura de OS</td>
+<td>A</td>
+<td><strong>R</strong></td>
+<td>I</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Programação semanal</td>
+<td>C</td>
+<td><strong>R</strong></td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Execução do serviço</td>
+<td><strong>A</strong></td>
+<td>I</td>
+<td>C</td>
+<td><strong>R</strong></td>
+<td>C</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Apontamento de horas e peças</td>
+<td>A</td>
+<td>C</td>
+<td>—</td>
+<td><strong>R</strong></td>
+<td><strong>R</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Liberação/entrega do equipamento</td>
+<td><strong>R</strong></td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>—</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Análise de falha crônica / FMEA</td>
+<td>C</td>
+<td>C</td>
+<td><strong>R</strong></td>
+<td>C</td>
+<td>—</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Compra e reposição de estoque</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>—</td>
+<td><strong>R</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Indicadores e reunião semanal</td>
+<td>C</td>
+<td><strong>R</strong></td>
+<td>A</td>
+<td>I</td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Disciplina, EPI e 5S</td>
+<td><strong>R</strong></td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>R</strong> = executa · <strong>A</strong> = aprova/responde · <strong>C</strong> = consultado · <strong>I</strong> = informado</p>
+<h3 id="quadro-minimo-recomendado">Quadro mínimo recomendado</h3>
+<ul>
+<li>1 Encarregado de Oficina (dono da rotina e da disciplina)</li>
+<li>1 Analista/Auxiliar de PCM (dono da OS e do plano)</li>
+<li>1 Engenharia/Consultoria técnica (pode ser part-time — dono da causa raiz)</li>
+<li>Mecânicos divididos por especialidade: <strong>motor/linha amarela</strong>, <strong>elétrica/hidráulica</strong>, <strong>borracharia/lubrificação</strong></li>
+<li>1 Auxiliar de almoxarifado (dono da peça)</li>
+</ul>
+<hr />
+<h2 id="4-fluxo-mestre-da-oficina">4. Fluxo mestre da oficina</h2>
+<pre><code>[1] DEMANDA
+    ├─ Checklist do operador (defeito apontado)
+    ├─ Plano preventivo (PCM dispara por hora/km)
+    └─ Parada em campo (emergência)
+              ↓
+[2] ABERTURA DE OS (PCM) — nº, equipamento, horímetro/hodômetro, tipo, prioridade
+              ↓
+[3] TRIAGEM (Encarregado + PCM) — diagnóstico rápido, peça disponível? Sim/Não
+              ↓                                  ↓ Não
+[4] PROGRAMAÇÃO                          [4b] AGUARDANDO PEÇA
+    (data, mecânico, tempo previsto)          (status visível no quadro)
+              ↓
+[5] EXECUÇÃO (Mecânico) — apontar início, peças usadas, horas, fim
+              ↓
+[6] INSPEÇÃO DE QUALIDADE (Encarregado) — teste funcional antes de liberar
+              ↓
+[7] LIBERAÇÃO — assinatura do operador, equipamento sai testado e limpo
+              ↓
+[8] FECHAMENTO DA OS (PCM) — custo consolidado, causa registrada
+              ↓
+[9] ANÁLISE (Engenharia) — falha repetida? entra no FMEA e vira preventiva
+</code></pre>
+<p><strong>Regra inegociável:</strong> <em>sem OS não entra serviço na oficina.</em> Emergência abre OS retroativa
+no mesmo turno — nunca no dia seguinte.</p>
+<hr />
+<h2 id="5-rotina-fixa">5. Rotina fixa</h2>
+<h3 id="diaria">Diária</h3>
+<table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>O quê</th>
+<th>Quem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06:50</td>
+<td><strong>DDS</strong> (Diálogo Diário de Segurança) — 10 min, tema do dia, presença assinada</td>
+<td>Encarregado</td>
+</tr>
+<tr>
+<td>07:00</td>
+<td>Distribuição de OS do dia, cada mecânico sai com serviço definido</td>
+<td>PCM + Encarregado</td>
+</tr>
+<tr>
+<td>07:10</td>
+<td>Conferência de checklists dos operadores; defeitos viram OS na hora</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td>Durante</td>
+<td>Apontamento de início/fim de cada serviço</td>
+<td>Mecânico</td>
+</tr>
+<tr>
+<td>16:30</td>
+<td><strong>Fechamento do dia</strong>: OS concluídas, pendências, equipamentos parados</td>
+<td>Encarregado + PCM</td>
+</tr>
+<tr>
+<td>16:45</td>
+<td>5S da bancada e do pátio — ferramenta guardada, óleo recolhido</td>
+<td>Todos</td>
+</tr>
+</tbody>
+</table>
+<h3 id="semanal">Semanal</h3>
+<ul>
+<li><strong>Segunda 07:30 — Reunião de programação (30 min):</strong> carga de trabalho da semana, preventivas programadas, peças a chegar.</li>
+<li><strong>Sexta 15:00 — Reunião de indicadores (30 min):</strong> disponibilidade, backlog, PMP, top 3 equipamentos problemáticos.</li>
+<li>Inspeção semanal de EPI, extintores, iluminação e pontos de vazamento no pátio.</li>
+</ul>
+<h3 id="mensal">Mensal</h3>
+<ul>
+<li>Fechamento de custo por equipamento (peça + mão de obra + terceiro).</li>
+<li>Revisão do plano preventivo com base no horímetro real.</li>
+<li>Reunião de engenharia: FMEA dos equipamentos com maior RPN e decisão <strong>reformar × substituir</strong>.</li>
+<li>Inventário rotativo do almoxarifado (curva ABC — 100% dos itens A).</li>
+</ul>
+<hr />
+<h2 id="6-procedimentos-por-funcao">6. Procedimentos por função</h2>
+<table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Público</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-POP-MECANICO.md"><code>01-POP-MECANICO.md</code></a></td>
+<td>Mecânicos, eletricistas, borracheiros, lubrificadores</td>
+</tr>
+<tr>
+<td><a href="02-POP-PCM.md"><code>02-POP-PCM.md</code></a></td>
+<td>Planejamento e Controle de Manutenção</td>
+</tr>
+<tr>
+<td><a href="03-POP-ENGENHARIA.md"><code>03-POP-ENGENHARIA.md</code></a></td>
+<td>Engenharia / consultoria técnica</td>
+</tr>
+<tr>
+<td><a href="04-POP-AUXILIAR-ALMOXARIFADO.md"><code>04-POP-AUXILIAR-ALMOXARIFADO.md</code></a></td>
+<td>Auxiliares e almoxarifado</td>
+</tr>
+<tr>
+<td><a href="05-CODIGO-CONDUTA.md"><code>05-CODIGO-CONDUTA.md</code></a></td>
+<td>Toda a equipe</td>
+</tr>
+<tr>
+<td><a href="06-INDICADORES.md"><code>06-INDICADORES.md</code></a></td>
+<td>Encarregado, PCM, direção</td>
+</tr>
+<tr>
+<td><a href="07-CHECKLISTS.md"><code>07-CHECKLISTS.md</code></a></td>
+<td>Formulários de campo</td>
+</tr>
+<tr>
+<td><a href="08-CRONOGRAMA-90-DIAS.md"><code>08-CRONOGRAMA-90-DIAS.md</code></a></td>
+<td>Implantação</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-classificacao-de-prioridade-das-os">7. Classificação de prioridade das OS</h2>
+<p>Prioridade é definida pelo <strong>PCM com o Encarregado</strong>, nunca por pressão de terceiros.</p>
+<table>
+<thead>
+<tr>
+<th>Cód.</th>
+<th>Prioridade</th>
+<th>Critério</th>
+<th>Prazo de atendimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1</strong></td>
+<td>Emergência</td>
+<td>Risco à vida, risco ambiental ou equipamento parado em frente crítica</td>
+<td>Imediato</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Urgente</td>
+<td>Equipamento parado, sem reserva disponível</td>
+<td>≤ 24 h</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Programada</td>
+<td>Preventiva no horímetro, ou corretiva com equipamento operando</td>
+<td>Na semana</td>
+</tr>
+<tr>
+<td><strong>P4</strong></td>
+<td>Oportunidade</td>
+<td>Executar na próxima parada do equipamento</td>
+<td>≤ 30 dias</td>
+</tr>
+</tbody>
+</table>
+<p>Toda OS P1 gera <strong>relatório de ocorrência</strong> e entra automaticamente na análise de causa raiz.</p>
+<hr />
+<h2 id="8-riscos-do-plano-e-contramedida">8. Riscos do plano e contramedida</h2>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Sinal de alerta</th>
+<th>Contramedida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preventiva ser canceladas pela produção</td>
+<td>PMP &lt; 70% dois meses seguidos</td>
+<td>Escalar à direção com custo da corretiva evitada</td>
+</tr>
+<tr>
+<td>Mecânico não apontar horas</td>
+<td>OS fechada sem mão de obra</td>
+<td>Apontamento é condição para fechamento; sem apontamento a OS não fecha</td>
+</tr>
+<tr>
+<td>Falta de peça travar a oficina</td>
+<td>Backlog "aguardando peça" &gt; 20%</td>
+<td>Estoque mínimo dos itens curva A + contrato com 2 fornecedores</td>
+</tr>
+<tr>
+<td>Voltar ao "quem grita mais"</td>
+<td>OS P1 acima de 20% do total</td>
+<td>Auditoria mensal de classificação de prioridade</td>
+</tr>
+<tr>
+<td>Plano virar papel de gaveta</td>
+<td>Reunião semanal cancelada 2×</td>
+<td>Reunião é obrigatória; ata de 5 linhas publicada no quadro</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-regras-de-ouro-da-oficina-poty">9. Regras de ouro da Oficina Poty</h2>
+<ol>
+<li><strong>Sem OS não tem serviço.</strong></li>
+<li><strong>Sem checklist o equipamento não sai do pátio.</strong></li>
+<li><strong>Sem EPI não entra na área.</strong></li>
+<li><strong>Peça só sai do almoxarifado vinculada a uma OS.</strong></li>
+<li><strong>Equipamento só é liberado depois de testado.</strong></li>
+<li><strong>Toda falha repetida vira análise de causa raiz.</strong></li>
+<li><strong>Ferramenta usada é ferramenta guardada.</strong></li>
+<li><strong>Preventiva programada não se cancela — se reprograma com registro.</strong></li>
+</ol></section><section class="sec"><h1 id="pop-01-mecanico-eletricista-borracheiro-lubrificador">POP-01 — MECÂNICO / ELETRICISTA / BORRACHEIRO / LUBRIFICADOR</h1>
+<p><strong>Oficina Poty</strong> · Procedimento Operacional Padrão · v1.0</p>
+<hr />
+<h2 id="1-inicio-de-turno-0700">1. Início de turno (07:00)</h2>
+<ol>
+<li>Participar do DDS e assinar a lista de presença.</li>
+<li>Receber a OS do dia do Encarregado/PCM. <strong>Não iniciar serviço sem OS em mãos.</strong></li>
+<li>Conferir na OS: equipamento, horímetro/hodômetro, defeito relatado, prioridade, tempo previsto.</li>
+<li>Conferir EPI: botina, uniforme, óculos, luva adequada ao serviço, protetor auricular quando aplicável.</li>
+<li>Conferir ferramenta e instrumento de medição (torquímetro, manômetro, multímetro) — se estiver danificado ou descalibrado, comunicar antes de usar.</li>
+</ol>
+<h2 id="2-antes-de-encostar-no-equipamento">2. Antes de encostar no equipamento</h2>
+<ol>
+<li><strong>Bloqueio e etiquetagem (LOTO):</strong> desligar chave geral, retirar chave da ignição, colocar placa
+   <em>"EQUIPAMENTO EM MANUTENÇÃO — NÃO OPERAR"</em> com nome e data.</li>
+<li>Calçar as rodas / apoiar a lança ou caçamba em suporte mecânico. <strong>Nunca confiar em hidráulico como sustentação.</strong></li>
+<li>Aliviar pressão de sistemas hidráulicos e pneumáticos antes de abrir qualquer linha.</li>
+<li>Deixar o motor esfriar antes de abrir sistema de arrefecimento.</li>
+<li>Colocar bandeja de contenção sob qualquer ponto de dreno.</li>
+</ol>
+<h2 id="3-durante-a-execucao">3. Durante a execução</h2>
+<ol>
+<li>Apontar na OS o <strong>horário de início</strong>.</li>
+<li>Executar conforme o manual do fabricante. Na dúvida de torque, folga ou especificação:
+   <strong>perguntar ao Encarregado ou à Engenharia — não improvisar.</strong></li>
+<li>Peça necessária: solicitar ao almoxarifado <strong>com o número da OS</strong>. Peça sem OS não é entregue.</li>
+<li>Peça substituída: <strong>guardar a peça velha</strong> e entregar ao almoxarifado junto com a requisição
+   (controle de troca real e base para análise de falha).</li>
+<li>Anotar na OS tudo que encontrar além do defeito relatado — mesmo que não vá corrigir agora.
+   Isso vira OS de prioridade P4 (oportunidade).</li>
+<li>Proibido: gambiarra elétrica, mangueira remendada, parafuso de bitola errada, arame no lugar de abraçadeira.
+   Se não tem a peça certa, o equipamento fica parado e o motivo é registrado.</li>
+</ol>
+<h2 id="4-ao-concluir">4. Ao concluir</h2>
+<ol>
+<li>Apontar na OS: <strong>horário de término</strong>, peças aplicadas, serviço executado e <strong>causa provável da falha</strong>.</li>
+<li>Teste funcional obrigatório antes de chamar o Encarregado:
+   - Motor em temperatura de trabalho (80–95 °C), sem ruído anormal.
+   - Sem vazamento em nenhum ponto que foi aberto.
+   - Sistema elétrico: luzes, alarme de ré, painel sem alerta ativo.
+   - Sistema hidráulico: movimento completo dos comandos, sem trepidação.
+   - Freio testado.</li>
+<li>Limpar o equipamento e a área de trabalho. Recolher óleo, filtro e trapo em recipiente identificado.</li>
+<li>Chamar o Encarregado para <strong>inspeção de qualidade e liberação</strong>. Só o Encarregado libera.</li>
+<li>Devolver ferramenta ao painel/sombra de ferramenta.</li>
+</ol>
+<h2 id="5-padroes-tecnicos-de-referencia">5. Padrões técnicos de referência</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Padrão</th>
+<th>Ação se fora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura de motor</td>
+<td>80–95 °C</td>
+<td>&gt; 100 °C: parar, verificar arrefecimento</td>
+</tr>
+<tr>
+<td>Temperatura de transmissão</td>
+<td>70–80 °C</td>
+<td>&gt; 90 °C: verificar óleo e carga</td>
+</tr>
+<tr>
+<td>Pressão de pneu</td>
+<td>80–90% da máxima do flanco</td>
+<td>−2 PSI já custa +3% de consumo</td>
+</tr>
+<tr>
+<td>Vibração de chassi</td>
+<td>&lt; 2,8 m/s² bom · 2,8–7,1 monitorar · &gt; 11,2 não operar</td>
+<td>Zona C/D: programar reparo</td>
+</tr>
+<tr>
+<td>Profundidade de sulco</td>
+<td>Trocar a 1,6 mm</td>
+<td>Desgaste irregular = alinhamento/pressão</td>
+</tr>
+<tr>
+<td>Óleo de motor</td>
+<td>Cor marrom, sem partícula metálica</td>
+<td>Preto/oxidado ou com partícula: trocar e investigar</td>
+</tr>
+<tr>
+<td>Torque de roda</td>
+<td>Conforme fabricante, com torquímetro</td>
+<td>Nunca "no braço"; reapertar após 50 km</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-o-que-gera-advertencia">6. O que gera advertência</h2>
+<ul>
+<li>Trabalhar sem OS.</li>
+<li>Trabalhar sem EPI ou sem bloqueio do equipamento.</li>
+<li>Liberar equipamento sem teste ou sem o Encarregado.</li>
+<li>Não apontar horas ou peças na OS.</li>
+<li>Pegar peça no almoxarifado sem requisição.</li>
+<li>Levar ferramenta da empresa para fora sem autorização.</li>
+<li>Gambiarra que coloca operador em risco.</li>
+</ul>
+<h2 id="7-escalonamento">7. Escalonamento</h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Acionar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dúvida técnica de procedimento</td>
+<td>Encarregado</td>
+</tr>
+<tr>
+<td>Falha que já aconteceu antes no mesmo equipamento</td>
+<td>PCM (registra) → Engenharia (analisa)</td>
+</tr>
+<tr>
+<td>Peça em falta</td>
+<td>Almoxarifado → PCM (muda status da OS)</td>
+</tr>
+<tr>
+<td>Risco de segurança identificado</td>
+<td>Parar o serviço e acionar Encarregado <strong>imediatamente</strong></td>
+</tr>
+<tr>
+<td>Suspeita de mau uso pelo operador</td>
+<td>Encarregado → registro na OS com foto</td>
+</tr>
+</tbody>
+</table></section><section class="sec"><h1 id="pop-02-pcm-planejamento-e-controle-de-manutencao">POP-02 — PCM (PLANEJAMENTO E CONTROLE DE MANUTENÇÃO)</h1>
+<p><strong>Oficina Poty</strong> · Procedimento Operacional Padrão · v1.0</p>
+<p>O PCM é o <strong>dono da OS e do plano preventivo</strong>. Não executa serviço: planeja, programa, controla e mede.</p>
+<hr />
+<h2 id="1-rotina-diaria">1. Rotina diária</h2>
+<table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>Atividade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06:50</td>
+<td>Presença no DDS</td>
+</tr>
+<tr>
+<td>07:00</td>
+<td>Entregar as OS do dia ao Encarregado, já com mecânico sugerido e tempo previsto</td>
+</tr>
+<tr>
+<td>07:10</td>
+<td>Receber e conferir os <strong>checklists dos operadores</strong>; todo defeito apontado vira OS no mesmo dia</td>
+</tr>
+<tr>
+<td>09:00</td>
+<td>Atualizar status das OS em andamento (executando / aguardando peça / aguardando terceiro)</td>
+</tr>
+<tr>
+<td>11:00</td>
+<td>Rodar alerta de preventivas: equipamentos que atingem o horímetro/km nos próximos 7 dias</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Cobrar fornecedor das peças pendentes; atualizar previsão de chegada nas OS travadas</td>
+</tr>
+<tr>
+<td>16:30</td>
+<td>Fechar OS concluídas do dia (custo, causa, horas) e atualizar o <strong>quadro de gestão à vista</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-abertura-de-os-campos-obrigatorios">2. Abertura de OS — campos obrigatórios</h2>
+<p>Nenhuma OS entra em execução sem estes campos preenchidos:</p>
+<pre><code>Nº da OS ................ sequencial, sem reaproveitar número
+Equipamento ............. prefixo/placa + modelo
+Horímetro / Hodômetro ... leitura no momento da abertura (obrigatório)
+Data e hora de abertura
+Origem .................. checklist operador | plano preventivo | parada em campo | inspeção
+Tipo .................... PREVENTIVA | CORRETIVA | PREDITIVA | MELHORIA
+Prioridade .............. P1 emergência | P2 urgente | P3 programada | P4 oportunidade
+Descrição do defeito .... nas palavras de quem relatou
+Solicitante
+</code></pre>
+<p><strong>Fechamento</strong> exige: serviço executado, causa da falha, peças aplicadas (com valor),
+horas de mão de obra por mecânico, horímetro de saída, data/hora de liberação.</p>
+<blockquote>
+<p>OS sem apontamento de mão de obra <strong>não fecha</strong>. Sem isso não existe MTTR nem custo real.</p>
+</blockquote>
+<h2 id="3-plano-preventivo">3. Plano preventivo</h2>
+<ol>
+<li>Cadastrar, por família de equipamento, os planos do fabricante:
+   - Caminhões: por <strong>km</strong> (troca de óleo, filtros, revisão de freio, suspensão).
+   - Linha amarela e geradores: por <strong>hora de horímetro</strong> (250 h / 500 h / 1000 h / 2000 h).
+   - Itens por <strong>calendário</strong>: extintor, ARLA, bateria, análise de óleo, licenciamento.</li>
+<li>Coletar horímetro/hodômetro <strong>semanalmente</strong> de toda a frota (fonte: operador, apontador ou telemetria).</li>
+<li>Disparar a OS preventiva com <strong>antecedência de 10% do intervalo</strong> (ex.: plano de 250 h → abre em 225 h).</li>
+<li>Programar preventivas para dias de menor demanda da obra, negociando com o encarregado da frente de serviço.</li>
+<li><strong>Cancelamento de preventiva não existe</strong> — existe reprogramação com data nova, motivo e aprovação do
+   encarregado da obra. Reprogramação acima de 20% do intervalo vira alerta à direção.</li>
+</ol>
+<h2 id="4-programacao-semanal">4. Programação semanal</h2>
+<p>Toda sexta, montar a semana seguinte:</p>
+<table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preventivas que vencem na semana</td>
+<td>Plano por hora/km</td>
+</tr>
+<tr>
+<td>Corretivas P2/P3 em backlog</td>
+<td>Carteira de OS abertas</td>
+</tr>
+<tr>
+<td>OS aguardando peça com chegada confirmada</td>
+<td>Almoxarifado</td>
+</tr>
+<tr>
+<td>Serviços de terceiros agendados</td>
+<td>Contratos (retífica, injeção, borracharia externa)</td>
+</tr>
+</tbody>
+</table>
+<p>Capacidade = (nº de mecânicos × horas úteis) × 0,75 (fator de perda real).
+<strong>Não programar mais do que a capacidade</strong> — programação irreal destrói a credibilidade do PCM.</p>
+<h2 id="5-controle-de-backlog">5. Controle de backlog</h2>
+<p>Backlog = todas as OS abertas ainda não concluídas.</p>
+<table>
+<thead>
+<tr>
+<th>Faixa</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS aberta &gt; 7 dias</td>
+<td>Justificar status na reunião semanal</td>
+</tr>
+<tr>
+<td>OS aberta &gt; 15 dias</td>
+<td>Entra no relatório de pendências para a direção</td>
+</tr>
+<tr>
+<td>OS aberta &gt; 30 dias</td>
+<td>Decisão formal: executar, terceirizar ou cancelar com justificativa</td>
+</tr>
+</tbody>
+</table>
+<p>Classificar sempre o motivo da espera: <strong>mão de obra</strong>, <strong>peça</strong>, <strong>decisão gerencial</strong> ou <strong>equipamento em operação</strong>.</p>
+<h2 id="6-indicadores-apuracao-e-publicacao">6. Indicadores — apuração e publicação</h2>
+<p>Publicar toda sexta no quadro de gestão à vista e enviar à direção mensalmente:</p>
+<ul>
+<li>Disponibilidade por equipamento e da frota.</li>
+<li>MTBF e MTTR por família.</li>
+<li>% preventiva × corretiva.</li>
+<li>PMP (cumprimento do plano preventivo).</li>
+<li>Backlog por faixa de idade.</li>
+<li>Custo de manutenção por equipamento (R$/km ou R$/h).</li>
+<li>Top 5 equipamentos que mais consumiram no mês.</li>
+</ul>
+<h2 id="7-interface-com-o-frotamanager-pro">7. Interface com o FrotaManager Pro</h2>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Origem</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadastro de equipamento e plano</td>
+<td>PCM</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>Leitura de horímetro/hodômetro</td>
+<td>Operador / telemetria</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>OS (abertura, status, fechamento)</td>
+<td>PCM</td>
+<td>Sistema</td>
+</tr>
+<tr>
+<td>Requisição de peça</td>
+<td>Almoxarifado</td>
+<td>Sistema (vinculada à OS)</td>
+</tr>
+<tr>
+<td>Abastecimento</td>
+<td>Posto / comboio</td>
+<td>Sistema (com hodômetro)</td>
+</tr>
+<tr>
+<td>Indicadores</td>
+<td>Sistema</td>
+<td>Quadro + relatório mensal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra de qualidade de dado:</strong> abastecimento sem hodômetro, OS sem horímetro e requisição sem OS
+são tratados como <strong>anomalia</strong> e corrigidos na mesma semana.</p>
+<h2 id="8-o-que-o-pcm-nunca-faz">8. O que o PCM nunca faz</h2>
+<ul>
+<li>Abrir OS depois do serviço executado como rotina (só em emergência, no mesmo turno).</li>
+<li>Aceitar checklist em branco ou assinado sem preenchimento.</li>
+<li>Programar preventiva sem confirmar peça em estoque.</li>
+<li>Fechar OS sem causa da falha registrada.</li>
+<li>Alterar prioridade por pressão verbal sem registro de quem pediu e por quê.</li>
+</ul></section><section class="sec"><h1 id="pop-03-engenharia-de-manutencao">POP-03 — ENGENHARIA DE MANUTENÇÃO</h1>
+<p><strong>Oficina Poty</strong> · Procedimento Operacional Padrão · v1.0</p>
+<p>A Engenharia não apaga incêndio. A Engenharia <strong>elimina a causa do incêndio</strong>.
+Enquanto o mecânico resolve o problema de hoje e o PCM organiza a semana,
+a Engenharia trabalha o horizonte de 30 a 365 dias.</p>
+<hr />
+<h2 id="1-entregas-fixas">1. Entregas fixas</h2>
+<table>
+<thead>
+<tr>
+<th>Frequência</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semanal</td>
+<td>Parecer técnico nas OS P1 e nas falhas repetidas</td>
+</tr>
+<tr>
+<td>Mensal</td>
+<td>Análise de causa raiz dos <strong>top 5 equipamentos em custo</strong> e dos <strong>top 5 em parada</strong></td>
+</tr>
+<tr>
+<td>Mensal</td>
+<td>Atualização da matriz FMEA da frota</td>
+</tr>
+<tr>
+<td>Trimestral</td>
+<td>Revisão dos intervalos de preventiva com base no histórico real</td>
+</tr>
+<tr>
+<td>Trimestral</td>
+<td>Parecer <strong>reformar × substituir × alugar</strong> dos equipamentos críticos</td>
+</tr>
+<tr>
+<td>Sob demanda</td>
+<td>Especificação técnica de peça, óleo, pneu e serviço terceirizado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-criterio-de-acionamento">2. Critério de acionamento</h2>
+<p>A Engenharia é acionada obrigatoriamente quando:</p>
+<ul>
+<li>A mesma falha se repete no mesmo equipamento em <strong>≤ 30 dias</strong> (retrabalho).</li>
+<li>A mesma falha aparece em <strong>3 ou mais equipamentos</strong> da mesma família.</li>
+<li>Uma OS P1 envolve risco à vida, dano ambiental ou parada de frente crítica.</li>
+<li>O custo mensal de um equipamento ultrapassa <strong>o dobro da média da sua família</strong>.</li>
+<li>A disponibilidade de um equipamento fica <strong>&lt; 85% por dois meses seguidos</strong>.</li>
+<li>Há proposta de compra, reforma ou motor novo acima do limite de alçada.</li>
+</ul>
+<h2 id="3-analise-de-causa-raiz-metodo-dos-5-porques-fmea">3. Análise de causa raiz — método dos 5 porquês + FMEA</h2>
+<p><strong>Passo 1 — Coletar:</strong> OS históricas, peças aplicadas, horímetro, checklists, relato do operador e do mecânico, fotos.</p>
+<p><strong>Passo 2 — 5 Porquês</strong> até chegar em causa sistêmica (procedimento, especificação, operação ou projeto).
+Se a resposta final for "o mecânico errou", a análise está incompleta — pergunte por que o erro foi possível.</p>
+<p><strong>Passo 3 — FMEA:</strong> <code>RPN = Severidade × Ocorrência × Detecção</code> (cada fator de 1 a 10).</p>
+<table>
+<thead>
+<tr>
+<th>RPN</th>
+<th>Classificação</th>
+<th>Prazo de ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt; 150</td>
+<td>Crítico</td>
+<td>Ação imediata, com plano formal</td>
+</tr>
+<tr>
+<td>100–150</td>
+<td>Alto</td>
+<td>Plano na programação do mês</td>
+</tr>
+<tr>
+<td>&lt; 100</td>
+<td>Monitorar</td>
+<td>Acompanhar no indicador</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 4 — Ação:</strong> toda análise fecha com ação em uma destas quatro categorias:</p>
+<ol>
+<li><strong>Procedimento</strong> — alterar o POP, o checklist ou o plano preventivo.</li>
+<li><strong>Especificação</strong> — trocar peça, óleo, filtro ou fornecedor.</li>
+<li><strong>Treinamento</strong> — capacitar mecânico ou operador.</li>
+<li><strong>Ativo</strong> — reformar, substituir ou aposentar o equipamento.</li>
+</ol>
+<p><strong>Passo 5 — Verificação:</strong> reavaliar o indicador em 60 dias. Sem queda na recorrência, a causa raiz estava errada — refazer.</p>
+<h2 id="4-decisao-reformar-substituir">4. Decisão reformar × substituir</h2>
+<p>Avaliar com números, não com opinião:</p>
+<pre><code>Custo acumulado de manutenção nos últimos 12 meses
+─────────────────────────────────────────────────── × 100
+        Valor de mercado do equipamento
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Leitura</th>
+<th>Recomendação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 20%</td>
+<td>Saudável</td>
+<td>Manter e seguir plano preventivo</td>
+</tr>
+<tr>
+<td>20–40%</td>
+<td>Atenção</td>
+<td>Reformar itens críticos, reavaliar em 6 meses</td>
+</tr>
+<tr>
+<td>40–60%</td>
+<td>Crítico</td>
+<td>Reforma geral com orçamento fechado <strong>ou</strong> substituição</td>
+</tr>
+<tr>
+<td>&gt; 60%</td>
+<td>Inviável</td>
+<td>Substituir/alugar; equipamento consome mais que vale</td>
+</tr>
+</tbody>
+</table>
+<p>Considerar também: disponibilidade, idade, horas acumuladas, existência de peça no mercado
+e criticidade para a obra.</p>
+<h2 id="5-comparativo-preventiva-corretiva-padrao-de-justificativa">5. Comparativo preventiva × corretiva (padrão de justificativa)</h2>
+<p>Toda recomendação da Engenharia à direção deve trazer o número:</p>
+<pre><code>Custo da falha não programada = peça emergencial + mão de obra extra
+                              + hora parada da frente de serviço
+                              + risco (acidente, multa, dano ambiental)
+
+Custo da preventiva          = peça + mão de obra programada + parada planejada
+
+Economia = Corretiva − Preventiva
+ROI (%)  = Economia / Preventiva × 100
+</code></pre>
+<p>Sem esse cálculo a recomendação vira opinião e é derrubada pela urgência da obra.</p>
+<h2 id="6-padronizacao-tecnica">6. Padronização técnica</h2>
+<p>A Engenharia mantém e publica:</p>
+<ul>
+<li><strong>Tabela de lubrificantes</strong> por família de equipamento (SAE, API, intervalo).</li>
+<li><strong>Tabela de pneus</strong> homologados: medida, índice de carga/velocidade, pressão de trabalho.</li>
+<li><strong>Tabela de filtros</strong> com códigos originais e equivalentes aprovados.</li>
+<li><strong>Torques críticos</strong> por equipamento (roda, cabeçote, sapata, coroa).</li>
+<li><strong>Lista de fornecedores homologados</strong> por tipo de serviço (retífica, injeção, hidráulica, usinagem).</li>
+</ul>
+<p>Peça equivalente só entra na frota com <strong>aprovação escrita da Engenharia</strong>. Barato que quebra em 2 meses é caro.</p>
+<h2 id="7-relatorio-tecnico-estrutura-obrigatoria">7. Relatório técnico — estrutura obrigatória</h2>
+<pre><code>1. Identificação: equipamento, prefixo, horímetro/km, data, responsável
+2. Status geral: OK | ACEITÁVEL | CRÍTICO
+3. Indicadores: MTBF, MTTR, disponibilidade do período
+4. Análise por sistema: especificado × medido × desvio × causa
+5. FMEA resumida: modo → efeito → RPN → ação
+6. Vida remanescente e previsão de próxima intervenção
+7. Impacto financeiro: preventiva × corretiva × ROI
+8. Plano de ação priorizado: imediato (24 h) / curto (7 dias) / médio (30 dias)
+9. Data da próxima inspeção
+</code></pre></section><section class="sec"><h1 id="pop-04-auxiliar-de-oficina-e-almoxarifado">POP-04 — AUXILIAR DE OFICINA E ALMOXARIFADO</h1>
+<p><strong>Oficina Poty</strong> · Procedimento Operacional Padrão · v1.0</p>
+<hr />
+<h2 id="parte-a-auxiliar-de-oficina">PARTE A — AUXILIAR DE OFICINA</h2>
+<p>O auxiliar é o <strong>braço direito do mecânico</strong> e o responsável pela ordem da oficina.
+Serviço bem feito começa com área limpa, ferramenta no lugar e peça na mão.</p>
+<h3 id="a1-rotina-diaria">A1. Rotina diária</h3>
+<ol>
+<li>Participar do DDS e assinar presença.</li>
+<li>Abrir a oficina: iluminação, compressor, ponto de água, bandejas de contenção posicionadas.</li>
+<li>Verificar nível dos tambores de óleo, graxa e ARLA. Nível baixo → avisar almoxarifado <strong>antes</strong> de faltar.</li>
+<li>Apoiar o mecânico: buscar peça, ferramenta, apoiar montagem, lavar componente, apoiar teste.</li>
+<li>Recolher continuamente: óleo usado, filtro usado, trapo contaminado, sucata metálica — cada um no seu recipiente identificado.</li>
+<li>16:45 — 5S final: bancada limpa, ferramenta no painel, piso sem óleo, resíduo destinado.</li>
+</ol>
+<h3 id="a2-regras">A2. Regras</h3>
+<ul>
+<li>Só executa serviço mecânico <strong>sob supervisão</strong> do mecânico responsável. Auxiliar não libera equipamento.</li>
+<li>Não movimenta equipamento sem habilitação e autorização do Encarregado.</li>
+<li>Óleo usado <strong>nunca</strong> vai ao solo ou à rede pluvial — descarte apenas em tambor identificado e destinação com nota.</li>
+<li>Vazamento no pátio: conter com serragem/absorvente <strong>na hora</strong> e comunicar.</li>
+</ul>
+<h3 id="a3-5s-da-oficina-padrao-de-auditoria-semanal">A3. 5S da oficina (padrão de auditoria semanal)</h3>
+<table>
+<thead>
+<tr>
+<th>S</th>
+<th>O que se cobra na Oficina Poty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Seiri</strong> — utilização</td>
+<td>Sem peça velha, sucata ou entulho acumulado nas baias</td>
+</tr>
+<tr>
+<td><strong>Seiton</strong> — organização</td>
+<td>Painel de ferramenta com sombra; cada item tem lugar definido</td>
+</tr>
+<tr>
+<td><strong>Seiso</strong> — limpeza</td>
+<td>Piso sem óleo, bancada limpa, equipamento entregue limpo</td>
+</tr>
+<tr>
+<td><strong>Seiketsu</strong> — padronização</td>
+<td>Recipientes identificados, sinalização de área, EPI no lugar</td>
+</tr>
+<tr>
+<td><strong>Shitsuke</strong> — disciplina</td>
+<td>O padrão se mantém sem ninguém mandar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="parte-b-almoxarifado">PARTE B — ALMOXARIFADO</h2>
+<p>O almoxarifado é o <strong>dono da peça e do custo da peça</strong>. Peça sem controle é custo sem dono.</p>
+<h3 id="b1-regra-numero-1">B1. Regra número 1</h3>
+<blockquote>
+<p><strong>Nenhuma peça sai sem número de OS.</strong> Sem exceção, inclusive em emergência —
+na emergência o PCM abre a OS na hora e informa o número por rádio/telefone.</p>
+</blockquote>
+<h3 id="b2-entrada-de-material">B2. Entrada de material</h3>
+<ol>
+<li>Conferir nota fiscal contra o pedido: item, quantidade, marca, código.</li>
+<li>Conferir estado físico e validade (óleo, filtro, correia, bateria têm validade).</li>
+<li>Divergência → <strong>não recebe</strong> e comunica o comprador no mesmo dia.</li>
+<li>Lançar entrada no sistema <strong>no dia do recebimento</strong>, com nº da NF e valor unitário.</li>
+<li>Endereçar no local definido (prateleira/posição identificada).</li>
+</ol>
+<h3 id="b3-saida-de-material">B3. Saída de material</h3>
+<ol>
+<li>Receber a requisição com: <strong>nº da OS</strong>, equipamento, item, quantidade, mecânico solicitante.</li>
+<li>Conferir se o item é o correto para o equipamento (consultar tabela da Engenharia em caso de dúvida).</li>
+<li>Baixar no sistema <strong>no ato da entrega</strong>, nunca no fim do dia "de memória".</li>
+<li>Exigir a <strong>peça velha de volta</strong> nos itens controlados: filtro, bomba, motor de partida, alternador,
+   turbina, injetor, componente hidráulico, pneu. Sem devolução, não entrega a próxima.</li>
+<li>Assinatura do mecânico na requisição (física ou digital).</li>
+</ol>
+<h3 id="b4-curva-abc-e-estoque-minimo">B4. Curva ABC e estoque mínimo</h3>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Definição</th>
+<th>Política</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>20% dos itens que representam ~80% do valor</td>
+<td>Estoque mínimo definido, contagem mensal, 2 fornecedores homologados</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>30% seguintes</td>
+<td>Estoque mínimo, contagem trimestral</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>50% restante, baixo valor</td>
+<td>Compra por demanda, contagem semestral</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Itens de estoque mínimo obrigatório</strong> (não pode zerar):
+óleo de motor e hidráulico, graxa, filtros de linha (ar, óleo, combustível, hidráulico, separador),
+correias, lâmpadas, fusíveis, mangueira e terminal hidráulico, abraçadeiras, ARLA,
+fluido de freio, aditivo de radiador, pastilha/lona de freio das famílias principais.</p>
+<h3 id="b5-inventario">B5. Inventário</h3>
+<ul>
+<li>Rotativo mensal: 100% dos itens curva A.</li>
+<li>Geral: semestral, com a oficina parada e conferência dupla.</li>
+<li>Divergência acima de 5% em valor → apuração formal com o Encarregado.</li>
+</ul>
+<h3 id="b6-indicadores-do-almoxarifado">B6. Indicadores do almoxarifado</h3>
+<ul>
+<li>% de requisições atendidas de imediato (<strong>meta ≥ 85%</strong>).</li>
+<li>Nº de OS travadas por falta de peça (<strong>meta ≤ 3 simultâneas</strong>).</li>
+<li>Valor imobilizado em estoque e itens sem giro há mais de 12 meses.</li>
+<li>Acuracidade de inventário (<strong>meta ≥ 95%</strong>).</li>
+</ul>
+<h3 id="b7-o-que-gera-advertencia">B7. O que gera advertência</h3>
+<ul>
+<li>Entregar peça sem OS.</li>
+<li>Baixar saída fora do dia da entrega.</li>
+<li>Deixar item de estoque mínimo zerar sem ter avisado.</li>
+<li>Aceitar mercadoria divergente da nota.</li>
+<li>Guardar peça fora do endereço definido.</li>
+</ul></section><section class="sec"><h1 id="codigo-de-conduta-e-disciplina-operacional-oficina-poty">CÓDIGO DE CONDUTA E DISCIPLINA OPERACIONAL — OFICINA POTY</h1>
+<p><strong>Aplica-se a todos:</strong> encarregado, mecânicos, eletricistas, borracheiros, lubrificadores,
+auxiliares, almoxarifado, PCM, engenharia, terceiros e visitantes.</p>
+<hr />
+<h2 id="1-principios">1. Princípios</h2>
+<ol>
+<li><strong>Segurança primeiro, sempre.</strong> Nenhuma urgência de obra justifica risco à vida.
+   Todo colaborador tem o direito e o dever de <strong>parar um serviço inseguro</strong> — e não será punido por isso.</li>
+<li><strong>O que não está registrado não aconteceu.</strong> OS, checklist, requisição e apontamento não são burocracia:
+   são a memória técnica da frota.</li>
+<li><strong>Respeito é regra de trabalho.</strong> Grito, apelido, humilhação e ameaça não são "jeito de falar" — são falta grave.</li>
+<li><strong>Ninguém trabalha sozinho no escuro.</strong> Dúvida técnica se pergunta. Errar por vergonha de perguntar custa caro.</li>
+<li><strong>A oficina fala com uma voz só.</strong> Prioridade quem define é o PCM com o Encarregado, não quem pressiona.</li>
+</ol>
+<h2 id="2-horario-e-presenca">2. Horário e presença</h2>
+<ul>
+<li>Estar <strong>uniformizado e com EPI</strong> no horário de início, não chegando no horário.</li>
+<li>DDS às 06:50 é obrigatório para todos, inclusive terceiros que vão trabalhar no pátio.</li>
+<li>Falta ou atraso: comunicar o Encarregado <strong>antes</strong> do início do turno.</li>
+<li>Saída antecipada e hora extra: somente com autorização prévia do Encarregado.</li>
+</ul>
+<h2 id="3-epi-e-seguranca">3. EPI e segurança</h2>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>EPI obrigatório</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Circulação na oficina e pátio</td>
+<td>Botina, uniforme, óculos de proteção</td>
+</tr>
+<tr>
+<td>Serviço mecânico geral</td>
+<td>+ luva adequada ao serviço</td>
+</tr>
+<tr>
+<td>Solda e esmerilhamento</td>
+<td>+ máscara/careta, avental, perneira, luva de raspa, biombo</td>
+</tr>
+<tr>
+<td>Lavagem e manuseio de químico</td>
+<td>+ luva nitrílica, óculos ampla visão, avental impermeável</td>
+</tr>
+<tr>
+<td>Ruído (teste de motor, martelete)</td>
+<td>+ protetor auricular</td>
+</tr>
+<tr>
+<td>Trabalho acima de 2 m</td>
+<td>+ cinto tipo paraquedista com talabarte duplo e ponto de ancoragem</td>
+</tr>
+<tr>
+<td>Espaço confinado (tanque)</td>
+<td>Permissão de trabalho + supervisão + monitoramento de gases</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Proibições absolutas:</strong>
+- Trabalhar sob equipamento suspenso apenas por hidráulico ou macaco — <strong>exigir cavalete/calço</strong>.
+- Operar equipamento sem habilitação/autorização.
+- Álcool ou substância ilícita na área. Medicamento que causa sonolência deve ser comunicado.
+- Celular durante operação de equipamento, solda ou movimentação de carga.
+- Fumar próximo a combustível, solvente, tambor de óleo ou área de abastecimento.
+- Remover proteção de máquina, anular sensor ou desativar alarme de ré.
+- Improvisar ligação elétrica ("gato"), mangueira remendada ou parafuso de bitola errada.</p>
+<h2 id="4-conduta-com-o-patrimonio">4. Conduta com o patrimônio</h2>
+<ul>
+<li>Ferramenta da empresa <strong>não sai</strong> da oficina sem autorização registrada.</li>
+<li>Peça, óleo, combustível e pneu da empresa são da empresa. Desvio = <strong>falta grave</strong>, com apuração e medida legal.</li>
+<li>Sucata e peça usada têm destinação definida pela empresa — ninguém decide sozinho.</li>
+<li>Uso de veículo da empresa somente a serviço e por quem está autorizado.</li>
+<li>Danos por mau uso ou negligência são apurados; danos por desgaste natural, não.</li>
+</ul>
+<h2 id="5-convivencia">5. Convivência</h2>
+<ul>
+<li>Tratamento respeitoso entre todos, independente de cargo, tempo de casa, origem ou religião.</li>
+<li><strong>Tolerância zero</strong> para assédio moral, assédio sexual, discriminação e violência física ou verbal.</li>
+<li>Conflito entre colegas: resolver com o Encarregado. Não se resolve conflito no pátio, na frente da equipe.</li>
+<li>Crítica se faz ao serviço, em particular. Reconhecimento se faz à pessoa, em público.</li>
+<li>Terceiros e visitantes seguem as mesmas regras — quem os recebe é responsável por orientá-los.</li>
+</ul>
+<h2 id="6-comunicacao">6. Comunicação</h2>
+<ul>
+<li>Toda informação técnica relevante entra na OS. Conversa de corredor não substitui registro.</li>
+<li>Problema encontrado se comunica <strong>na hora</strong>, não no fim do dia e não na sexta-feira.</li>
+<li>Erro assumido cedo é problema pequeno. Erro escondido vira acidente ou prejuízo.
+  <strong>Quem comunica o próprio erro não é punido pelo erro — é cobrado pela correção.</strong></li>
+<li>Grupo de WhatsApp da oficina é para operação. Assunto pessoal, corrente e polêmica ficam fora.</li>
+</ul>
+<h2 id="7-consequencias-gradacao">7. Consequências (gradação)</h2>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>Situação</th>
+<th>Medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Desvio pontual de procedimento, sem risco</td>
+<td>Orientação verbal registrada pelo Encarregado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reincidência do nível 1, ou falha de registro (OS/checklist)</td>
+<td>Advertência escrita</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Descumprimento de regra de segurança sem consequência</td>
+<td>Advertência escrita + reciclagem obrigatória</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Reincidência em segurança, dano ao patrimônio por negligência</td>
+<td>Suspensão</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Desvio de material, agressão, assédio, embriaguez, colocar terceiro em risco grave</td>
+<td>Apuração e desligamento por justa causa, com medida legal cabível</td>
+</tr>
+</tbody>
+</table>
+<p>A aplicação é <strong>igual para todos</strong> — inclusive lideranças. Regra que vale para uns e não para outros deixa de ser regra.</p>
+<h2 id="8-reconhecimento">8. Reconhecimento</h2>
+<p>O que a Oficina Poty reconhece publicamente na reunião de sexta:
+- Equipe/turno com maior <strong>cumprimento do plano preventivo (PMP)</strong> no mês.
+- Menor índice de <strong>retrabalho</strong>.
+- Melhor prática de <strong>5S</strong> na baia.
+- <strong>Quase-acidente reportado</strong> — reportar risco é comportamento premiado, não motivo de constrangimento.
+- Sugestão de melhoria implantada (com o nome de quem sugeriu no registro).</p>
+<hr />
+<p><strong>Declaração de ciência</strong></p>
+<p>Declaro que recebi, li e compreendi o Código de Conduta e os POPs da Oficina Poty,
+e me comprometo a cumpri-los.</p>
+<pre><code>Nome: ______________________________________  Função: ____________________
+
+Data: ____ / ____ / ______   Assinatura: _________________________________
+</code></pre></section><section class="sec"><h1 id="indicadores-e-ritual-de-gestao-oficina-poty">INDICADORES E RITUAL DE GESTÃO — OFICINA POTY</h1>
+<hr />
+<h2 id="1-painel-oficial">1. Painel oficial</h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Fórmula</th>
+<th>Meta</th>
+<th>Frequência</th>
+<th>Dono</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disponibilidade física</strong></td>
+<td><code>MTBF / (MTBF + MTTR) × 100</code></td>
+<td>≥ 92%</td>
+<td>Semanal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>MTBF</strong></td>
+<td><code>horas trabalhadas / nº de falhas</code></td>
+<td>≥ 500 h (linha amarela)</td>
+<td>Mensal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>MTTR</strong></td>
+<td><code>horas em reparo / nº de reparos</code></td>
+<td>≤ 6 h</td>
+<td>Semanal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>% Preventiva</strong></td>
+<td><code>OS preventivas / total de OS × 100</code></td>
+<td>≥ 70%</td>
+<td>Mensal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>PMP</strong> — cumprimento do plano</td>
+<td><code>preventivas no prazo / programadas × 100</code></td>
+<td>≥ 90%</td>
+<td>Semanal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>Backlog</strong></td>
+<td>OS abertas não concluídas</td>
+<td>≤ 5 acima de 15 dias</td>
+<td>Semanal</td>
+<td>Encarregado</td>
+</tr>
+<tr>
+<td><strong>Retrabalho</strong></td>
+<td><code>OS com mesma falha em ≤30 d / total × 100</code></td>
+<td>≤ 5%</td>
+<td>Mensal</td>
+<td>Engenharia</td>
+</tr>
+<tr>
+<td><strong>Custo por equipamento</strong></td>
+<td><code>(peça + MO + terceiro) / km ou hora</code></td>
+<td>Referência por família</td>
+<td>Mensal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>Atendimento de requisição</strong></td>
+<td><code>atendidas de imediato / total × 100</code></td>
+<td>≥ 85%</td>
+<td>Mensal</td>
+<td>Almoxarifado</td>
+</tr>
+<tr>
+<td><strong>Acuracidade de estoque</strong></td>
+<td><code>itens corretos / itens contados × 100</code></td>
+<td>≥ 95%</td>
+<td>Mensal</td>
+<td>Almoxarifado</td>
+</tr>
+<tr>
+<td><strong>Checklist entregue</strong></td>
+<td><code>checklists recebidos / equipamentos ativos × 100</code></td>
+<td>≥ 95%</td>
+<td>Semanal</td>
+<td>PCM</td>
+</tr>
+<tr>
+<td><strong>Acidentes / quase-acidentes</strong></td>
+<td>Contagem absoluta</td>
+<td>0 acidentes</td>
+<td>Mensal</td>
+<td>Encarregado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="classificacao-de-referencia-abnt-nbr-5462">Classificação de referência (ABNT NBR 5462)</h3>
+<table>
+<thead>
+<tr>
+<th>MTBF</th>
+<th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&gt; 1000 h</td>
+<td>Excelente</td>
+</tr>
+<tr>
+<td>500–1000 h</td>
+<td>Bom</td>
+</tr>
+<tr>
+<td>100–500 h</td>
+<td>Aceitável</td>
+</tr>
+<tr>
+<td>≤ 100 h</td>
+<td>Crítico — acionar Engenharia</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Disponibilidade</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 95%</td>
+<td>Manter</td>
+</tr>
+<tr>
+<td>90–95%</td>
+<td>Monitorar de perto</td>
+</tr>
+<tr>
+<td>&lt; 90%</td>
+<td>Intervenção urgente</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-quadro-de-gestao-a-vista">2. Quadro de gestão à vista</h2>
+<p>Quadro físico na entrada da oficina, atualizado <strong>todo dia às 16:30</strong> pelo PCM.
+Se o quadro está desatualizado, a rotina caiu — é o primeiro sintoma.</p>
+<pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│  OFICINA POTY — GESTÃO À VISTA          Atualizado: __/__/____ 16:30 │
+├───────────────────────────┬──────────────────────────────────────────┤
+│ DISPONIBILIDADE DA FROTA  │  ____%      Meta 92%     ▲/▼             │
+│ EQUIPAMENTOS PARADOS      │  ____ de ____                            │
+│ OS ABERTAS                │  P1:__  P2:__  P3:__  P4:__              │
+│ AGUARDANDO PEÇA           │  ____ OS   (previsão mais antiga: __/__) │
+│ PREVENTIVAS DA SEMANA     │  Programadas ___  Executadas ___  PMP __%│
+│ DIAS SEM ACIDENTE         │  ______                                  │
+├───────────────────────────┴──────────────────────────────────────────┤
+│ TOP 3 EQUIPAMENTOS EM ATENÇÃO                                        │
+│  1. ______________  motivo: __________________  ação: ______________ │
+│  2. ______________  motivo: __________________  ação: ______________ │
+│  3. ______________  motivo: __________________  ação: ______________ │
+├──────────────────────────────────────────────────────────────────────┤
+│ QUADRO DE OS POR STATUS (cartões coloridos)                          │
+│  [A PROGRAMAR] [PROGRAMADA] [EM EXECUÇÃO] [AGUARDA PEÇA] [CONCLUÍDA] │
+└──────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Código de cor dos cartões: 🔴 P1 · 🟠 P2 · 🟡 P3 · 🟢 P4</p>
+<hr />
+<h2 id="3-ritual-de-gestao">3. Ritual de gestão</h2>
+<h3 id="31-diario-1630-15-minutos-em-pe-no-quadro">3.1 Diário — 16:30, 15 minutos, em pé, no quadro</h3>
+<p><strong>Participantes:</strong> Encarregado, PCM, líderes de equipe.
+1. O que fechou hoje.
+2. O que travou e por quê (peça, mão de obra, decisão).
+3. O que entra amanhã.
+4. Alguma condição insegura identificada?</p>
+<h3 id="32-semanal-sexta-1500-30-minutos">3.2 Semanal — sexta 15:00, 30 minutos</h3>
+<p><strong>Participantes:</strong> Encarregado, PCM, Engenharia, Almoxarifado, representante da obra.
+1. Indicadores da semana × meta.
+2. Backlog: OS acima de 7 e de 15 dias, com plano para cada uma.
+3. Programação da semana seguinte e confirmação de peças.
+4. Top 3 equipamentos em atenção.
+5. Reconhecimento da semana.
+6. <strong>Ata de 5 linhas</strong> publicada no quadro — quem, o quê, até quando.</p>
+<h3 id="33-mensal-direcao-1-hora">3.3 Mensal — direção, 1 hora</h3>
+<p><strong>Pauta fixa:</strong>
+1. Disponibilidade da frota e evolução dos últimos 6 meses.
+2. Custo de manutenção por equipamento e por família (R$/h e R$/km).
+3. Preventiva × corretiva.
+4. Análises de causa raiz concluídas e ganhos obtidos.
+5. Decisões pendentes: reformar × substituir, contratações, investimento em ferramenta.
+6. Riscos: peça crítica em falta, equipamento sem reserva, gargalo de mão de obra.</p>
+<hr />
+<h2 id="4-como-apurar-sem-sistema-completo-fase-de-transicao">4. Como apurar sem sistema completo (fase de transição)</h2>
+<p>Enquanto o FrotaManager Pro não estiver com 100% dos dados, usar planilha única com quatro abas —
+<strong>nunca planilhas paralelas por pessoa</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Aba</th>
+<th>Conteúdo mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EQUIPAMENTOS</code></td>
+<td>Prefixo, modelo, família, ano, plano preventivo, horímetro atual</td>
+</tr>
+<tr>
+<td><code>OS</code></td>
+<td>Nº, equipamento, tipo, prioridade, abertura, início, fim, horas MO, causa, status</td>
+</tr>
+<tr>
+<td><code>PECAS</code></td>
+<td>Nº OS, item, qtd, valor unitário, fornecedor, data</td>
+</tr>
+<tr>
+<td><code>MEDICOES</code></td>
+<td>Data, equipamento, horímetro/hodômetro, origem da leitura</td>
+</tr>
+</tbody>
+</table>
+<p>Com essas quatro abas se calcula <strong>todos</strong> os indicadores acima. Migrar para o sistema
+depois que a rotina de registro já estiver funcionando — sistema não cria disciplina,
+sistema <strong>amplifica</strong> a disciplina que já existe.</p>
+<hr />
+<h2 id="5-regra-de-honestidade-do-dado">5. Regra de honestidade do dado</h2>
+<ul>
+<li>Indicador maquiado é pior que indicador ruim: destrói a confiança e esconde o problema real.</li>
+<li>Se o dado não existe, publicar <strong>"não medido"</strong> — nunca estimar e apresentar como real.</li>
+<li>Toda meta não atingida vem acompanhada de <strong>causa</strong> e <strong>ação</strong>, não de justificativa.</li>
+</ul></section><section class="sec"><h1 id="formularios-e-checklists-oficina-poty">FORMULÁRIOS E CHECKLISTS — OFICINA POTY</h1>
+<p>Modelos prontos para impressão ou digitalização no FrotaManager Pro.</p>
+<hr />
+<h2 id="f-01-checklist-diario-do-operador-pre-operacional">F-01 · CHECKLIST DIÁRIO DO OPERADOR (pré-operacional)</h2>
+<p>Preenchido <strong>antes de ligar o equipamento</strong>, todo dia, pelo operador.
+Entregue ao PCM até 07:10. Item marcado <strong>NÃO CONFORME</strong> vira OS no mesmo dia.</p>
+<pre><code>Equipamento: ____________  Prefixo/Placa: __________  Data: __/__/____
+Operador: ______________________  Horímetro/Hodômetro inicial: __________
+
+MOTOR E FLUIDOS                         C   NC   N/A
+ 1. Nível de óleo do motor              [ ] [ ] [ ]
+ 2. Nível de água/aditivo do radiador   [ ] [ ] [ ]
+ 3. Nível de óleo hidráulico            [ ] [ ] [ ]
+ 4. Nível de combustível / ARLA         [ ] [ ] [ ]
+ 5. Vazamentos visíveis sob o equip.    [ ] [ ] [ ]
+ 6. Ruído anormal ao ligar              [ ] [ ] [ ]
+ 7. Fumaça anormal no escapamento       [ ] [ ] [ ]
+
+RODANTE / PNEUS                         C   NC   N/A
+ 8. Pressão e estado dos pneus          [ ] [ ] [ ]
+ 9. Parafusos de roda / porcas          [ ] [ ] [ ]
+10. Esteira, roletes, sapatas           [ ] [ ] [ ]
+
+FREIOS E DIREÇÃO                        C   NC   N/A
+11. Freio de serviço                    [ ] [ ] [ ]
+12. Freio de estacionamento             [ ] [ ] [ ]
+13. Folga/ruído na direção              [ ] [ ] [ ]
+
+ELÉTRICA E SEGURANÇA                    C   NC   N/A
+14. Faróis, lanternas, setas            [ ] [ ] [ ]
+15. Alarme de ré e buzina               [ ] [ ] [ ]
+16. Giroflex / sinalização              [ ] [ ] [ ]
+17. Cinto de segurança                  [ ] [ ] [ ]
+18. Extintor (carga e validade)         [ ] [ ] [ ]
+19. Espelhos e vidros                   [ ] [ ] [ ]
+20. Painel sem luz de alerta acesa      [ ] [ ] [ ]
+
+IMPLEMENTO / ESTRUTURA                  C   NC   N/A
+21. Lança, caçamba, garfo, concha       [ ] [ ] [ ]
+22. Pinos, buchas e travas              [ ] [ ] [ ]
+23. Mangueiras hidráulicas              [ ] [ ] [ ]
+24. Limpeza geral do equipamento        [ ] [ ] [ ]
+
+Itens NÃO CONFORMES — descrever:
+_______________________________________________________________________
+_______________________________________________________________________
+
+Equipamento liberado para operação?  [ ] SIM   [ ] NÃO (parado por segurança)
+
+Assinatura do operador: ____________________
+Recebido pelo PCM em __/__/____ às ____h    OS gerada nº: __________
+</code></pre>
+<hr />
+<h2 id="f-02-ordem-de-servico-os">F-02 · ORDEM DE SERVIÇO (OS)</h2>
+<pre><code>OS Nº: __________          Tipo: [ ]PREVENTIVA [ ]CORRETIVA [ ]PREDITIVA [ ]MELHORIA
+Prioridade: [ ]P1 Emergência [ ]P2 Urgente [ ]P3 Programada [ ]P4 Oportunidade
+
+Equipamento: ______________ Prefixo: ________ Horímetro/Km abertura: __________
+Origem: [ ]Checklist [ ]Plano preventivo [ ]Parada em campo [ ]Inspeção
+Abertura: __/__/____ ____h   Solicitante: _______________________
+
+DEFEITO RELATADO:
+_______________________________________________________________________
+
+DIAGNÓSTICO (mecânico):
+_______________________________________________________________________
+
+SERVIÇO EXECUTADO:
+_______________________________________________________________________
+
+CAUSA DA FALHA: [ ]Desgaste natural [ ]Falta de manutenção [ ]Mau uso/operação
+                [ ]Peça de má qualidade [ ]Erro de montagem [ ]Contaminação
+                [ ]Outra: ____________________________________
+
+PEÇAS APLICADAS
+ Código        Descrição                 Qtd    Valor unit.    Total
+ ____________  ________________________  ____   __________    _________
+ ____________  ________________________  ____   __________    _________
+ ____________  ________________________  ____   __________    _________
+                                            TOTAL PEÇAS: R$ __________
+
+MÃO DE OBRA
+ Mecânico              Início    Término   Horas
+ ____________________  ______    _______   ______
+ ____________________  ______    _______   ______
+                                    TOTAL HORAS: ______
+
+SERVIÇO DE TERCEIRO: [ ]Não [ ]Sim — Fornecedor: ______________ R$ _______
+
+TESTE FUNCIONAL REALIZADO: [ ]Sim  Resultado: [ ]Aprovado [ ]Reprovado
+Horímetro/Km na entrega: __________   Data/hora liberação: __/__/____ ____h
+
+Mecânico: _______________  Encarregado: _______________  Operador: _______________
+Fechamento no sistema (PCM): __/__/____   Custo total: R$ __________
+</code></pre>
+<hr />
+<h2 id="f-03-requisicao-de-material">F-03 · REQUISIÇÃO DE MATERIAL</h2>
+<pre><code>Requisição nº: ________     Data: __/__/____     OS Nº: __________  (obrigatório)
+Equipamento: ______________________  Solicitante: __________________
+
+ Código        Descrição                    Qtd solicitada   Qtd entregue
+ ____________  ___________________________  ______________   ____________
+ ____________  ___________________________  ______________   ____________
+ ____________  ___________________________  ______________   ____________
+
+Peça velha devolvida? [ ]Sim [ ]Não [ ]Não aplicável
+Baixa no sistema realizada em: __/__/____ ____h
+
+Almoxarife: __________________   Recebedor: __________________
+</code></pre>
+<hr />
+<h2 id="f-04-inspecao-de-liberacao-encarregado">F-04 · INSPEÇÃO DE LIBERAÇÃO (Encarregado)</h2>
+<p>Preenchido pelo Encarregado <strong>antes</strong> de devolver o equipamento à obra.</p>
+<pre><code>OS Nº: ________  Equipamento: ______________  Data: __/__/____
+
+ 1. Serviço da OS executado integralmente        [ ]Sim [ ]Não
+ 2. Sem vazamento nos pontos abertos             [ ]Sim [ ]Não
+ 3. Níveis completados (óleo, água, hidráulico)  [ ]Sim [ ]Não
+ 4. Teste funcional realizado e aprovado         [ ]Sim [ ]Não
+ 5. Painel sem alerta ativo                      [ ]Sim [ ]Não
+ 6. Freios testados                              [ ]Sim [ ]Não
+ 7. Torque de roda conferido (se aplicável)      [ ]Sim [ ]Não
+ 8. Equipamento limpo                            [ ]Sim [ ]Não
+ 9. Ferramenta recolhida (nada esquecido)        [ ]Sim [ ]Não
+10. OS apontada com peças e horas                [ ]Sim [ ]Não
+11. Etiqueta/bloqueio removidos                  [ ]Sim [ ]Não
+
+LIBERADO: [ ]SIM  [ ]NÃO — pendência: ______________________________
+
+Encarregado: __________________   Operador recebeu: __________________
+</code></pre>
+<hr />
+<h2 id="f-05-registro-de-dds-dialogo-diario-de-seguranca">F-05 · REGISTRO DE DDS (Diálogo Diário de Segurança)</h2>
+<pre><code>Data: __/__/____   Horário: ____h   Duração: ____ min
+Tema: _______________________________________________
+Condutor: ___________________________________________
+
+Pontos abordados:
+_______________________________________________________________________
+
+Condição insegura reportada pela equipe:
+_______________________________________________________________________
+
+Ação definida: ______________________  Responsável: ________  Prazo: __/__
+
+PARTICIPANTES
+ Nome                          Função              Assinatura
+ ____________________________  __________________  ____________________
+ ____________________________  __________________  ____________________
+ ____________________________  __________________  ____________________
+</code></pre>
+<hr />
+<h2 id="f-06-relatorio-de-quase-acidente-condicao-insegura">F-06 · RELATÓRIO DE QUASE-ACIDENTE / CONDIÇÃO INSEGURA</h2>
+<p>Reportar é obrigatório e <strong>não gera punição</strong> para quem reporta.</p>
+<pre><code>Data/hora do fato: __/__/____ ____h   Local: ____________________
+Reportado por: ______________________ (pode ser anônimo: [ ])
+
+O QUE ACONTECEU / O QUE FOI OBSERVADO:
+_______________________________________________________________________
+
+CONSEQUÊNCIA POTENCIAL: [ ]Lesão leve [ ]Lesão grave [ ]Fatalidade
+                        [ ]Dano material [ ]Dano ambiental
+
+CAUSA APARENTE: [ ]Condição do equipamento [ ]Procedimento inadequado
+                [ ]Falta de treinamento [ ]Pressa/pressão [ ]Falta de EPI
+                [ ]Organização da área [ ]Outra: _______________
+
+AÇÃO IMEDIATA TOMADA:
+_______________________________________________________________________
+
+AÇÃO CORRETIVA DEFINIDA: _________________ Responsável: ______ Prazo: __/__
+Verificação da eficácia em __/__/____ por: __________________
+</code></pre>
+<hr />
+<h2 id="f-07-controle-semanal-de-horimetro-hodometro">F-07 · CONTROLE SEMANAL DE HORÍMETRO / HODÔMETRO</h2>
+<pre><code>Semana: __/__ a __/__/____     Coletado por: __________________
+
+ Prefixo      Equipamento            Leitura ant.   Leitura atual   Δ período
+ ___________  _____________________  ____________   _____________   _________
+ ___________  _____________________  ____________   _____________   _________
+ ___________  _____________________  ____________   _____________   _________
+
+Equipamentos sem leitura (justificar): _______________________________
+Preventivas disparadas a partir desta coleta (nº OS): _________________
+</code></pre></section><section class="sec"><h1 id="cronograma-de-implantacao-90-dias">CRONOGRAMA DE IMPLANTAÇÃO — 90 DIAS</h1>
+<p><strong>Oficina Poty</strong> · Plano de ação · v1.0</p>
+<p>Princípio: <strong>rotina antes de sistema, disciplina antes de indicador.</strong>
+Não adianta comprar software para uma oficina que ainda não fecha OS.</p>
+<hr />
+<h2 id="fase-1-estabilizar-dias-1-a-30">FASE 1 — ESTABILIZAR (dias 1 a 30)</h2>
+<p>Objetivo: parar a hemorragia. Todo serviço passa a ter registro.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Responsável</th>
+<th>Prazo</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Reunião de lançamento com toda a equipe: apresentar o plano e as 8 regras de ouro</td>
+<td>Direção + Encarregado</td>
+<td>D+2</td>
+<td>Ata + lista de presença</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Distribuir POPs e Código de Conduta; colher assinatura de ciência de todos</td>
+<td>Encarregado</td>
+<td>D+5</td>
+<td>Termos assinados</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Implantar <strong>OS obrigatória</strong> — nenhum serviço sem OS</td>
+<td>PCM</td>
+<td>D+7</td>
+<td>Bloco/planilha de OS em uso</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Implantar <strong>checklist diário do operador</strong> em 100% da frota</td>
+<td>PCM + Encarregado de obra</td>
+<td>D+10</td>
+<td>≥ 80% de entrega</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Cadastro completo da frota: prefixo, modelo, ano, família, horímetro atual</td>
+<td>PCM</td>
+<td>D+15</td>
+<td>Planilha <code>EQUIPAMENTOS</code></td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>Primeira coleta geral de horímetro/hodômetro</td>
+<td>PCM</td>
+<td>D+15</td>
+<td>Planilha <code>MEDICOES</code></td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>Instalar <strong>quadro de gestão à vista</strong> na entrada da oficina</td>
+<td>Encarregado</td>
+<td>D+15</td>
+<td>Quadro em uso diário</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>Iniciar <strong>DDS diário</strong> às 06:50</td>
+<td>Encarregado</td>
+<td>D+1</td>
+<td>Registro F-05 diário</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>Inventário geral do almoxarifado + definição da curva ABC</td>
+<td>Almoxarifado</td>
+<td>D+25</td>
+<td>Inventário + curva ABC</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td>Regra "peça só com OS" ativa no almoxarifado</td>
+<td>Almoxarifado</td>
+<td>D+20</td>
+<td>Requisições F-03</td>
+</tr>
+<tr>
+<td>1.11</td>
+<td>5S completo na oficina: descarte, painel de ferramenta, identificação de resíduo</td>
+<td>Auxiliares</td>
+<td>D+30</td>
+<td>Fotos antes/depois</td>
+</tr>
+<tr>
+<td>1.12</td>
+<td>Levantar backlog real: todo equipamento parado e o motivo</td>
+<td>Encarregado + PCM</td>
+<td>D+20</td>
+<td>Lista de pendências</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Marco D+30:</strong> 100% dos serviços com OS · checklist rodando · quadro atualizado diariamente.</p>
+<hr />
+<h2 id="fase-2-planejar-dias-31-a-60">FASE 2 — PLANEJAR (dias 31 a 60)</h2>
+<p>Objetivo: sair do reativo. A preventiva passa a existir de verdade.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Responsável</th>
+<th>Prazo</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Montar o <strong>plano preventivo</strong> por família (250/500/1000/2000 h e por km)</td>
+<td>PCM + Engenharia</td>
+<td>D+40</td>
+<td>Plano cadastrado</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Definir <strong>estoque mínimo</strong> dos itens curva A e dos consumíveis de preventiva</td>
+<td>Almoxarifado + PCM</td>
+<td>D+40</td>
+<td>Lista de mínimos</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Homologar 2 fornecedores por item crítico</td>
+<td>Compras + Engenharia</td>
+<td>D+45</td>
+<td>Lista homologada</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Iniciar <strong>programação semanal</strong> (reunião de segunda)</td>
+<td>PCM</td>
+<td>D+35</td>
+<td>Programação publicada</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>Iniciar <strong>reunião de indicadores</strong> (sexta) com os dados já disponíveis</td>
+<td>PCM + Encarregado</td>
+<td>D+35</td>
+<td>Ata semanal</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>Primeira apuração de MTBF, MTTR e disponibilidade</td>
+<td>PCM</td>
+<td>D+50</td>
+<td>Painel de indicadores</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>Definir baselines de consumo por família de equipamento</td>
+<td>Engenharia</td>
+<td>D+55</td>
+<td>Tabela de baseline</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>Publicar tabelas técnicas: lubrificantes, filtros, pneus, torques</td>
+<td>Engenharia</td>
+<td>D+55</td>
+<td>Tabelas no quadro</td>
+</tr>
+<tr>
+<td>2.9</td>
+<td>Treinamento de operadores: checklist, uso correto e comunicação de defeito</td>
+<td>Encarregado + Engenharia</td>
+<td>D+50</td>
+<td>Lista de presença</td>
+</tr>
+<tr>
+<td>2.10</td>
+<td>Atacar o backlog: plano individual para cada equipamento parado</td>
+<td>Encarregado</td>
+<td>D+60</td>
+<td>Backlog &gt; 30 d zerado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Marco D+60:</strong> plano preventivo rodando · indicadores publicados semanalmente · PMP medido.</p>
+<hr />
+<h2 id="fase-3-otimizar-dias-61-a-90">FASE 3 — OTIMIZAR (dias 61 a 90)</h2>
+<p>Objetivo: transformar dado em decisão e travar o padrão.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ação</th>
+<th>Responsável</th>
+<th>Prazo</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Primeira rodada de <strong>análise de causa raiz</strong> dos top 5 equipamentos</td>
+<td>Engenharia</td>
+<td>D+70</td>
+<td>5 relatórios com ação</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>Montar a <strong>matriz FMEA</strong> da frota (RPN por modo de falha)</td>
+<td>Engenharia</td>
+<td>D+75</td>
+<td>Matriz FMEA</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Ajustar intervalos de preventiva com base no histórico real</td>
+<td>Engenharia + PCM</td>
+<td>D+80</td>
+<td>Plano revisado</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>Parecer <strong>reformar × substituir</strong> dos equipamentos com custo &gt; 40% do valor</td>
+<td>Engenharia</td>
+<td>D+80</td>
+<td>Parecer à direção</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>Migrar registros para o <strong>FrotaManager Pro</strong> (equipamentos, OS, peças, medições)</td>
+<td>PCM + K Soluções</td>
+<td>D+85</td>
+<td>Sistema em produção</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>Auditoria interna do plano: aderência aos POPs por função</td>
+<td>Encarregado + Engenharia</td>
+<td>D+85</td>
+<td>Relatório de auditoria</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>Revisão do plano de ação e definição das metas do próximo trimestre</td>
+<td>Direção + toda a liderança</td>
+<td>D+90</td>
+<td>Plano v2.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Marco D+90:</strong> disponibilidade medida e ≥ 88% · ≥ 50% de OS preventivas · backlog controlado · sistema em uso.</p>
+<hr />
+<h2 id="painel-de-acompanhamento-da-implantacao">Painel de acompanhamento da implantação</h2>
+<table>
+<thead>
+<tr>
+<th>Marco</th>
+<th>Prazo</th>
+<th>Critério de aceite</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 — OS obrigatória</td>
+<td>D+7</td>
+<td>0 serviços sem OS por 7 dias seguidos</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M2 — Checklist em campo</td>
+<td>D+10</td>
+<td>≥ 80% de entrega diária</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M3 — Frota cadastrada</td>
+<td>D+15</td>
+<td>100% dos equipamentos com plano definido</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M4 — Gestão à vista</td>
+<td>D+15</td>
+<td>Quadro atualizado 5 dias/semana</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M5 — Almoxarifado sob controle</td>
+<td>D+25</td>
+<td>Inventário fechado, curva ABC definida</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M6 — Plano preventivo ativo</td>
+<td>D+40</td>
+<td>Preventivas disparando por horímetro</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M7 — Indicadores publicados</td>
+<td>D+50</td>
+<td>Painel completo na reunião de sexta</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M8 — Backlog saneado</td>
+<td>D+60</td>
+<td>Nenhuma OS acima de 30 dias sem decisão</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M9 — Causa raiz em operação</td>
+<td>D+70</td>
+<td>5 análises concluídas com ação definida</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>M10 — Sistema em produção</td>
+<td>D+85</td>
+<td>Dados no FrotaManager Pro, planilha aposentada</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="recursos-necessarios">Recursos necessários</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analista/auxiliar de PCM dedicado</td>
+<td><strong>Crítico.</strong> Sem alguém dono da OS, o plano não sai do papel</td>
+</tr>
+<tr>
+<td>Bloco de OS impresso ou tablet</td>
+<td>Fase 1 pode ser em papel; o registro importa mais que o meio</td>
+</tr>
+<tr>
+<td>Quadro branco + cartões coloridos</td>
+<td>Gestão à vista, custo baixo, efeito alto</td>
+</tr>
+<tr>
+<td>Painel de ferramenta com sombra</td>
+<td>Base do 5S e do controle de ferramenta</td>
+</tr>
+<tr>
+<td>Instrumentos de medição</td>
+<td>Torquímetro, manômetro, multímetro, termômetro infravermelho, paquímetro</td>
+</tr>
+<tr>
+<td>EPI completo por colaborador</td>
+<td>Pré-requisito, não item de cronograma</td>
+</tr>
+<tr>
+<td>Recipientes identificados para resíduo</td>
+<td>Óleo usado, filtro, trapo contaminado, sucata</td>
+</tr>
+<tr>
+<td>Licença FrotaManager Pro</td>
+<td>A partir da Fase 3</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="fatores-criticos-de-sucesso">Fatores críticos de sucesso</h2>
+<ol>
+<li><strong>Patrocínio da direção.</strong> Se a produção puder cancelar preventiva sem consequência, o plano morre no dia 45.</li>
+<li><strong>PCM dedicado.</strong> PCM "nas horas vagas" não existe.</li>
+<li><strong>Encarregado cobrando o padrão todo dia.</strong> Disciplina é rotina, não campanha.</li>
+<li><strong>Dado honesto.</strong> Um mês de indicador maquiado invalida o trabalho inteiro.</li>
+<li><strong>Ritual mantido.</strong> Reunião de sexta cancelada duas vezes seguidas = plano em risco.</li>
+</ol></section>
+  
+<section class="poster">
+  <h1>REGRAS DE OURO<br>OFICINA POTY</h1>
+  <ul class="regras">
+    <li><span class="num">1</span>Sem OS não tem serviço.</li>
+    <li><span class="num">2</span>Sem checklist o equipamento não sai do pátio.</li>
+    <li><span class="num">3</span>Sem EPI não entra na área.</li>
+    <li><span class="num">4</span>Peça só sai do almoxarifado vinculada a uma OS.</li>
+    <li><span class="num">5</span>Equipamento só é liberado depois de testado.</li>
+    <li><span class="num">6</span>Toda falha repetida vira análise de causa raiz.</li>
+    <li><span class="num">7</span>Ferramenta usada é ferramenta guardada.</li>
+    <li><span class="num">8</span>Preventiva não se cancela — se reprograma com registro.</li>
+  </ul>
+</section>
+
+
+  <div class="rodape">
+    <span>Manual da Oficina Poty · v1.0</span>
+    <span>K Soluções Comerciais</span>
+  </div>
+</div>
+</body>
+</html>
