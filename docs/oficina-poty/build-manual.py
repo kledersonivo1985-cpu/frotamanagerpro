@@ -20,6 +20,7 @@ ARQUIVOS = [
     ("06-INDICADORES.md", "Indicadores e Ritual de Gestão"),
     ("07-CHECKLISTS.md", "Formulários e Checklists"),
     ("08-CRONOGRAMA-90-DIAS.md", "Cronograma 90 dias"),
+    ("09-POP-ADMINISTRATIVO.md", "POP-09 Administrativo"),
 ]
 
 CSS = """
