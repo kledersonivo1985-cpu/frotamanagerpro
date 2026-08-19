@@ -149,6 +149,7 @@ no mesmo turno — nunca no dia seguinte.
 | [`06-INDICADORES.md`](06-INDICADORES.md) | Encarregado, PCM, direção |
 | [`07-CHECKLISTS.md`](07-CHECKLISTS.md) | Formulários de campo |
 | [`08-CRONOGRAMA-90-DIAS.md`](08-CRONOGRAMA-90-DIAS.md) | Implantação |
+| [`09-POP-ADMINISTRATIVO.md`](09-POP-ADMINISTRATIVO.md) | Administrativo da oficina |
 
 ---
 

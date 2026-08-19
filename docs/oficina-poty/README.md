@@ -14,6 +14,7 @@ da oficina da Construtora Poty.
 | [`06-INDICADORES.md`](06-INDICADORES.md) | Painel de KPIs, quadro de gestão à vista, ritual diário/semanal/mensal | Encarregado, PCM, direção |
 | [`07-CHECKLISTS.md`](07-CHECKLISTS.md) | F-01 a F-07: checklist, OS, requisição, liberação, DDS, quase-acidente, horímetro | Campo |
 | [`08-CRONOGRAMA-90-DIAS.md`](08-CRONOGRAMA-90-DIAS.md) | Implantação em 3 fases, marcos, recursos, fatores críticos | Direção e liderança |
+| [`09-POP-ADMINISTRATIVO.md`](09-POP-ADMINISTRATIVO.md) | Planejamento de tempo, fluxograma, compras, custo, arquivo, contratos | Administrativo da oficina |
 
 ## Manual único para impressão
 

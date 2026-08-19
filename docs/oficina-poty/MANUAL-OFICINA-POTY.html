@@ -73,7 +73,7 @@ a{color:var(--accent)}
 
   <section class="sec toc">
     <h1>Conteúdo</h1>
-    <ol><li>Plano de Ação</li><li>POP-01 Mecânico</li><li>POP-02 PCM</li><li>POP-03 Engenharia</li><li>POP-04 Auxiliar e Almoxarifado</li><li>Código de Conduta</li><li>Indicadores e Ritual de Gestão</li><li>Formulários e Checklists</li><li>Cronograma 90 dias</li></ol>
+    <ol><li>Plano de Ação</li><li>POP-01 Mecânico</li><li>POP-02 PCM</li><li>POP-03 Engenharia</li><li>POP-04 Auxiliar e Almoxarifado</li><li>Código de Conduta</li><li>Indicadores e Ritual de Gestão</li><li>Formulários e Checklists</li><li>Cronograma 90 dias</li><li>POP-09 Administrativo</li></ol>
     <p>Impressão: abra no navegador e use <strong>Ctrl+P → Salvar como PDF</strong> (A4, margens padrão).
     Os formulários da seção de checklists foram desenhados para impressão em folha avulsa.</p>
   </section>
@@ -443,6 +443,10 @@ no mesmo turno — nunca no dia seguinte.</p>
 <tr>
 <td><a href="08-CRONOGRAMA-90-DIAS.md"><code>08-CRONOGRAMA-90-DIAS.md</code></a></td>
 <td>Implantação</td>
+</tr>
+<tr>
+<td><a href="09-POP-ADMINISTRATIVO.md"><code>09-POP-ADMINISTRATIVO.md</code></a></td>
+<td>Administrativo da oficina</td>
 </tr>
 </tbody>
 </table>
@@ -2095,7 +2099,242 @@ Não adianta comprar software para uma oficina que ainda não fecha OS.</p>
 <li><strong>Encarregado cobrando o padrão todo dia.</strong> Disciplina é rotina, não campanha.</li>
 <li><strong>Dado honesto.</strong> Um mês de indicador maquiado invalida o trabalho inteiro.</li>
 <li><strong>Ritual mantido.</strong> Reunião de sexta cancelada duas vezes seguidas = plano em risco.</li>
-</ol></section>
+</ol></section><section class="sec"><h1 id="pop-09-administrativo-da-oficina">POP-09 — ADMINISTRATIVO DA OFICINA</h1>
+<p><strong>Oficina Poty</strong> · Procedimento Operacional Padrão · v1.0</p>
+<p>O Administrativo é o <strong>dono do papel, do prazo e do número</strong>: garante que toda OS vira
+documento, todo custo vira lançamento, toda compra vira registro rastreável — sem isso
+o PCM mede errado e a direção decide no escuro.</p>
+<hr />
+<h2 id="1-escopo">1. Escopo</h2>
+<ul>
+<li>Documentação e arquivo de OS, checklists e formulários (F-01 a F-07).</li>
+<li>Requisição de compra formal (peça, serviço de terceiro, insumo) e acompanhamento de prazo.</li>
+<li>Fechamento administrativo de custo por equipamento (consolidação, não apuração técnica).</li>
+<li>Apoio a contratos com fornecedores/terceiros (retífica, injeção, borracharia externa).</li>
+<li>Controle de ponto/frequência da equipe da oficina e escala de DDS.</li>
+<li>Faturamento e prestação de contas à direção/cliente (quando aplicável).</li>
+<li>Arquivo físico e digital com prazo de guarda.</li>
+</ul>
+<p><strong>Fora do escopo:</strong> diagnóstico técnico, prioridade de OS, decisão de reformar × substituir
+— isso é do Encarregado, PCM e Engenharia. O Administrativo registra e cobra prazo, não decide técnica.</p>
+<hr />
+<h2 id="2-planejamento-de-tempo-rotina">2. Planejamento de tempo (rotina)</h2>
+<h3 id="diaria">Diária</h3>
+<table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>Atividade</th>
+<th>Saída</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07:00</td>
+<td>Receber do PCM as OS abertas no dia anterior (físico ou sistema)</td>
+<td>Lote do dia protocolado</td>
+</tr>
+<tr>
+<td>07:15</td>
+<td>Conferir se OS fechadas ontem têm todos os campos obrigatórios (peça, hora, causa)</td>
+<td>Lista de pendências devolvida ao PCM</td>
+</tr>
+<tr>
+<td>09:00</td>
+<td>Lançar requisições de compra pendentes (peça sem estoque, serviço de terceiro)</td>
+<td>Pedido de compra emitido</td>
+</tr>
+<tr>
+<td>10:30</td>
+<td>Cobrar fornecedor com prazo vencido ou vencendo em 48 h</td>
+<td>Atualização de previsão de chegada</td>
+</tr>
+<tr>
+<td>13:30</td>
+<td>Digitalizar/arquivar formulários do dia anterior (checklist, DDS, quase-acidente)</td>
+<td>Arquivo do dia fechado</td>
+</tr>
+<tr>
+<td>15:00</td>
+<td>Consolidar custo das OS fechadas no dia (peça + mão de obra + terceiro)</td>
+<td>Planilha/sistema atualizado</td>
+</tr>
+<tr>
+<td>16:45</td>
+<td>Repassar ao PCM o resumo do dia: OS pendente de documento, compra parada, contrato vencendo</td>
+<td>Pauta para o fechamento do dia</td>
+</tr>
+</tbody>
+</table>
+<h3 id="semanal">Semanal</h3>
+<ul>
+<li><strong>Segunda 08:00</strong> — receber a programação da semana (PCM) e abrir pasta/lote da semana.</li>
+<li><strong>Quarta</strong> — revisão de requisições em aberto &gt; 3 dias sem resposta do fornecedor; escalar.</li>
+<li><strong>Sexta 14:30</strong> — fechar a apuração de custo semanal por equipamento e enviar ao PCM
+  antes da reunião de indicadores das 15:00 (item 06-INDICADORES.md).</li>
+<li><strong>Sexta</strong> — conferir frequência/ponto da semana e pendências de assinatura (DDS, checklist).</li>
+</ul>
+<h3 id="mensal">Mensal</h3>
+<ul>
+<li>Fechamento de custo consolidado do mês por equipamento e por centro de custo.</li>
+<li>Conferência de contratos de terceiros: vigência, reajuste, SLA cumprido.</li>
+<li>Relatório administrativo mensal para a direção: custo, prazo médio de compra, pendências de documento.</li>
+<li>Arquivo morto: mover documentação do mês fechado há mais de 90 dias (ver item 7 — prazo de guarda).</li>
+<li>Inventário de documentos obrigatórios da frota (licenciamento, seguro, certificação de equipamento).</li>
+</ul>
+<blockquote>
+<p><strong>Regra de tempo:</strong> nenhuma tarefa administrativa do dia atrasa o fechamento das 16:30 do
+Encarregado/PCM (item 5 do <code>00-PLANO-DE-ACAO.md</code>). Se faltar tempo, prioridade é
+<strong>documentar OS fechada e cobrar prazo de compra crítica</strong> — o resto espera o dia seguinte.</p>
+</blockquote>
+<hr />
+<h2 id="3-fluxograma-administrativo">3. Fluxograma administrativo</h2>
+<pre><code>[1] RECEBIMENTO
+    ├─ OS fechada pelo PCM (peça, hora, causa)
+    ├─ Formulário de campo (checklist, DDS, quase-acidente, requisição — F-01 a F-07)
+    └─ Pedido de compra sinalizado (peça em falta / serviço de terceiro)
+              ↓
+[2] CONFERÊNCIA — campos obrigatórios completos? Sim/Não
+              ↓                              ↓ Não
+[3] PROTOCOLO E ARQUIVO              [3b] DEVOLVE AO PCM/MECÂNICO
+    (numerar, digitalizar, salvar)        (pendência registrada, prazo de 24h)
+              ↓
+[4] LANÇAMENTO
+    ├─ Custo da OS (peça + mão de obra + terceiro) → planilha/sistema
+    └─ Requisição de compra → pedido formal com fornecedor e prazo
+              ↓
+[5] ACOMPANHAMENTO — prazo do fornecedor cumprido? Sim/Não
+              ↓                              ↓ Não
+[6] RECEBIMENTO DA PEÇA/SERVIÇO       [6b] COBRANÇA FORMAL
+    (confere nota × pedido)               (registrar atraso, escalar em 48h)
+              ↓
+[7] CONSOLIDAÇÃO — custo por equipamento, por centro de custo, por período
+              ↓
+[8] RELATO — resumo diário ao Encarregado/PCM, relatório semanal e mensal à direção
+              ↓
+[9] ARQUIVO FINAL — guarda conforme prazo (item 7), arquivo morto após 90 dias do fechamento
+</code></pre>
+<p><strong>Regra inegociável:</strong> <em>documento sem conferência não é lançado.</em> Toda pendência (item 3b)
+tem prazo de 24h com o responsável nomeado — não fica "no ar".</p>
+<hr />
+<h2 id="4-procedimentos-por-atividade">4. Procedimentos por atividade</h2>
+<h3 id="41-requisicao-de-compra">4.1 Requisição de compra</h3>
+<ol>
+<li>Receber a solicitação (peça em falta do almoxarifado ou serviço de terceiro pedido pela Engenharia/PCM).</li>
+<li>Conferir se há cotação prévia ou fornecedor homologado; se não houver, cotar com no mínimo 2 fornecedores.</li>
+<li>Emitir pedido de compra com: item, quantidade, equipamento/OS vinculada, prazo solicitado, valor.</li>
+<li>Registrar prazo de entrega prometido e criar alerta de acompanhamento.</li>
+<li>Ao receber, conferir nota fiscal × pedido × item físico antes de liberar para o almoxarifado.</li>
+<li>Vincular o custo final à OS de origem — <strong>nenhuma compra fica sem OS ou centro de custo</strong>.</li>
+</ol>
+<h3 id="42-fechamento-de-custo">4.2 Fechamento de custo</h3>
+<ol>
+<li>Puxar todas as OS fechadas no período pelo PCM.</li>
+<li>Conferir peça (valor da nota) + mão de obra (horas apontadas × custo/hora) + terceiro (nota/contrato).</li>
+<li>Lançar por equipamento e por centro de custo (obra/frente de serviço).</li>
+<li>Sinalizar ao PCM qualquer OS fechada sem custo completo — devolve para complementar, não estima.</li>
+<li>Consolidar em planilha/sistema e liberar para o relatório de indicadores.</li>
+</ol>
+<h3 id="43-arquivo-e-documentacao">4.3 Arquivo e documentação</h3>
+<ol>
+<li>Todo formulário de campo (F-01 a F-07) é recebido, conferido e numerado no mesmo dia.</li>
+<li>Digitalizar em até 24h; original físico vai para pasta do mês corrente.</li>
+<li>Nomear arquivo digital: <code>AAAA-MM-DD_tipo_equipamento-ou-OS.pdf</code>.</li>
+<li>Documentos obrigatórios da frota (licenciamento, seguro, certificação) ficam em pasta própria
+   com alerta de vencimento disparado 30 dias antes.</li>
+</ol>
+<h3 id="44-apoio-a-contratos-de-terceiros">4.4 Apoio a contratos de terceiros</h3>
+<ol>
+<li>Manter planilha mestre de contratos ativos: fornecedor, escopo, vigência, SLA, valor.</li>
+<li>Alertar Encarregado/PCM 30 dias antes do vencimento de cada contrato.</li>
+<li>Registrar toda ocorrência de SLA não cumprido (atraso, retrabalho) vinculada à OS afetada.</li>
+</ol>
+<h3 id="45-controle-de-frequencia">4.5 Controle de frequência</h3>
+<ol>
+<li>Conferir presença diária (DDS) e apontamento de horas por mecânico.</li>
+<li>Divergência entre horas apontadas na OS e frequência do dia é reportada ao Encarregado no mesmo dia.</li>
+<li>Fechamento mensal de frequência antes da data de corte do RH/folha.</li>
+</ol>
+<hr />
+<h2 id="5-interface-com-o-frotamanager-pro">5. Interface com o FrotaManager Pro</h2>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Origem</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custo consolidado da OS</td>
+<td>Administrativo</td>
+<td>Sistema (vinculado à OS)</td>
+</tr>
+<tr>
+<td>Pedido de compra e prazo de entrega</td>
+<td>Administrativo</td>
+<td>Sistema (vinculado à requisição)</td>
+</tr>
+<tr>
+<td>Documentos obrigatórios e vencimento</td>
+<td>Administrativo</td>
+<td>Sistema (alerta 30 dias)</td>
+</tr>
+<tr>
+<td>Relatório mensal de custo e pendências</td>
+<td>Sistema</td>
+<td>Direção</td>
+</tr>
+<tr>
+<td>Contratos de terceiros</td>
+<td>Administrativo</td>
+<td>Sistema (cadastro de fornecedor)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-prazo-de-guarda-de-documentos">6. Prazo de guarda de documentos</h2>
+<table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Prazo mínimo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS e comprovantes de custo (peça, mão de obra, terceiro)</td>
+<td>5 anos</td>
+</tr>
+<tr>
+<td>Nota fiscal de compra</td>
+<td>conforme legislação fiscal vigente</td>
+</tr>
+<tr>
+<td>Checklist de equipamento e formulários de campo (F-01 a F-07)</td>
+<td>2 anos</td>
+</tr>
+<tr>
+<td>Contratos de terceiros</td>
+<td>vigência + 5 anos</td>
+</tr>
+<tr>
+<td>Documentos obrigatórios da frota (licenciamento, seguro)</td>
+<td>enquanto o equipamento estiver ativo + 1 ano</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-o-que-o-administrativo-nunca-faz">7. O que o Administrativo nunca faz</h2>
+<ul>
+<li>Lançar custo estimado no lugar de custo real comprovado (nota, hora apontada).</li>
+<li>Liberar pagamento ou receber peça sem conferir nota fiscal × pedido.</li>
+<li>Deixar requisição de compra sem prazo e sem acompanhamento.</li>
+<li>Arquivar documento incompleto sem devolver a pendência ao responsável.</li>
+<li>Alterar prioridade, diagnóstico ou decisão técnica — isso não é atribuição do Administrativo.</li>
+<li>Descartar documento antes do prazo de guarda mínimo (item 6).</li>
+</ul></section>
   
 <section class="poster">
   <h1>REGRAS DE OURO<br>OFICINA POTY</h1>
