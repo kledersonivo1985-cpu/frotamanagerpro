@@ -21,6 +21,20 @@ o PCM mede errado e a direção decide no escuro.
 **Fora do escopo:** diagnóstico técnico, prioridade de OS, decisão de reformar × substituir
 — isso é do Encarregado, PCM e Engenharia. O Administrativo registra e cobra prazo, não decide técnica.
 
+### 1.1 Papéis administrativos (referência SEST/SENAT — *Como Gerenciar Oficinas Mecânicas*)
+
+Na Oficina Poty as funções abaixo podem estar concentradas em uma única pessoa
+(Administrativo), mas os papéis são distintos e devem ser reconhecíveis na rotina:
+
+| Papel | Responsabilidade principal |
+|---|---|
+| **Caixa** | Recebe pagamentos (dinheiro, cartão, boleto), confere forma de pagamento antes de dar baixa. |
+| **Secretária/Recepção administrativa** | Atende telefone e fornecedores, agenda, encaminha correspondência e cobranças. |
+| **Almoxarife** (interface com o Administrativo) | Garante peça disponível sem excesso de estoque; toda saída de peça é vinculada a uma OS — o Administrativo audita esse vínculo no fechamento de custo. |
+
+> Não confundir com o PCM (dono da OS e do plano preventivo) nem com o Encarregado
+> (dono da rotina técnica) — ver `02-POP-PCM.md` e `00-PLANO-DE-ACAO.md`.
+
 ---
 
 ## 2. Planejamento de tempo (rotina)
@@ -166,3 +180,22 @@ tem prazo de 24h com o responsável nomeado — não fica "no ar".
 - Arquivar documento incompleto sem devolver a pendência ao responsável.
 - Alterar prioridade, diagnóstico ou decisão técnica — isso não é atribuição do Administrativo.
 - Descartar documento antes do prazo de guarda mínimo (item 6).
+
+---
+
+## 8. Indicadores de apoio ao PCM (mão de obra e imobilização)
+
+O Administrativo consolida — não calcula tecnicamente — os índices abaixo a partir do
+apontamento de horas nas OS, para alimentar a reunião semanal de indicadores
+(`06-INDICADORES.md`). Referência: curso SEST/SENAT *Como Gerenciar Oficinas Mecânicas*.
+
+| Índice | Fórmula | O que mede |
+|---|---|---|
+| Produtividade (P) | `(SV + SB + SE) / DP × 100` | % do tempo disponível (DP) gasto em serviço no veículo (SV), bancada (SB) e serviços especiais (SE) |
+| Improdutividade (I) | `(FS + SO) / DP × 100` | % do tempo perdido por falta de serviço (FS) ou serviços gerais de oficina (SO) |
+| Horas perdidas (L) | `FAD / DP × 100` | % de falta, atraso ou dispensa sobre o tempo disponível |
+| Rendimento (R) | `(SV + SB + SE) / PV × 100` | Tempo realmente gasto sobre o tempo-padrão previsto (PV) — só aplicável se a oficina usa tempo-padrão |
+| Imobilização (I) | `Tempo de imobilização / Tempo previsto × 100` | Quanto tempo o equipamento ficou parado em manutenção acima do previsto |
+
+**Regra:** o Administrativo lança os dados brutos (horas apontadas, tempo de entrada/saída
+do equipamento); PCM e Encarregado interpretam o resultado e decidem ação corretiva.

@@ -2117,6 +2117,35 @@ o PCM mede errado e a direção decide no escuro.</p>
 </ul>
 <p><strong>Fora do escopo:</strong> diagnóstico técnico, prioridade de OS, decisão de reformar × substituir
 — isso é do Encarregado, PCM e Engenharia. O Administrativo registra e cobra prazo, não decide técnica.</p>
+<h3 id="11-papeis-administrativos-referencia-sestsenat-como-gerenciar-oficinas-mecanicas">1.1 Papéis administrativos (referência SEST/SENAT — <em>Como Gerenciar Oficinas Mecânicas</em>)</h3>
+<p>Na Oficina Poty as funções abaixo podem estar concentradas em uma única pessoa
+(Administrativo), mas os papéis são distintos e devem ser reconhecíveis na rotina:</p>
+<table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Responsabilidade principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Caixa</strong></td>
+<td>Recebe pagamentos (dinheiro, cartão, boleto), confere forma de pagamento antes de dar baixa.</td>
+</tr>
+<tr>
+<td><strong>Secretária/Recepção administrativa</strong></td>
+<td>Atende telefone e fornecedores, agenda, encaminha correspondência e cobranças.</td>
+</tr>
+<tr>
+<td><strong>Almoxarife</strong> (interface com o Administrativo)</td>
+<td>Garante peça disponível sem excesso de estoque; toda saída de peça é vinculada a uma OS — o Administrativo audita esse vínculo no fechamento de custo.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Não confundir com o PCM (dono da OS e do plano preventivo) nem com o Encarregado
+(dono da rotina técnica) — ver <code>02-POP-PCM.md</code> e <code>00-PLANO-DE-ACAO.md</code>.</p>
+</blockquote>
 <hr />
 <h2 id="2-planejamento-de-tempo-rotina">2. Planejamento de tempo (rotina)</h2>
 <h3 id="diaria">Diária</h3>
@@ -2334,7 +2363,50 @@ tem prazo de 24h com o responsável nomeado — não fica "no ar".</p>
 <li>Arquivar documento incompleto sem devolver a pendência ao responsável.</li>
 <li>Alterar prioridade, diagnóstico ou decisão técnica — isso não é atribuição do Administrativo.</li>
 <li>Descartar documento antes do prazo de guarda mínimo (item 6).</li>
-</ul></section>
+</ul>
+<hr />
+<h2 id="8-indicadores-de-apoio-ao-pcm-mao-de-obra-e-imobilizacao">8. Indicadores de apoio ao PCM (mão de obra e imobilização)</h2>
+<p>O Administrativo consolida — não calcula tecnicamente — os índices abaixo a partir do
+apontamento de horas nas OS, para alimentar a reunião semanal de indicadores
+(<code>06-INDICADORES.md</code>). Referência: curso SEST/SENAT <em>Como Gerenciar Oficinas Mecânicas</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Índice</th>
+<th>Fórmula</th>
+<th>O que mede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produtividade (P)</td>
+<td><code>(SV + SB + SE) / DP × 100</code></td>
+<td>% do tempo disponível (DP) gasto em serviço no veículo (SV), bancada (SB) e serviços especiais (SE)</td>
+</tr>
+<tr>
+<td>Improdutividade (I)</td>
+<td><code>(FS + SO) / DP × 100</code></td>
+<td>% do tempo perdido por falta de serviço (FS) ou serviços gerais de oficina (SO)</td>
+</tr>
+<tr>
+<td>Horas perdidas (L)</td>
+<td><code>FAD / DP × 100</code></td>
+<td>% de falta, atraso ou dispensa sobre o tempo disponível</td>
+</tr>
+<tr>
+<td>Rendimento (R)</td>
+<td><code>(SV + SB + SE) / PV × 100</code></td>
+<td>Tempo realmente gasto sobre o tempo-padrão previsto (PV) — só aplicável se a oficina usa tempo-padrão</td>
+</tr>
+<tr>
+<td>Imobilização (I)</td>
+<td><code>Tempo de imobilização / Tempo previsto × 100</code></td>
+<td>Quanto tempo o equipamento ficou parado em manutenção acima do previsto</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regra:</strong> o Administrativo lança os dados brutos (horas apontadas, tempo de entrada/saída
+do equipamento); PCM e Encarregado interpretam o resultado e decidem ação corretiva.</p></section>
   
 <section class="poster">
   <h1>REGRAS DE OURO<br>OFICINA POTY</h1>
