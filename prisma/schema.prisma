@@ -1,0 +1,191 @@
+// Schema Postgres-first. Ver docs/rondas/MODELO-DE-DADOS.md e README para fallback SQLite em dev.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  GESTOR
+  SEGURANCA
+}
+
+enum PatrolStatus {
+  VALIDATED
+  OUT_OF_RANGE
+  INVALID_QR
+  GPS_UNAVAILABLE
+  LOW_ACCURACY
+  OUT_OF_SEQUENCE
+  DUPLICATE
+  SUSPECTED_FRAUD
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  cnpj      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  units          Unit[]
+  users          User[]
+  patrolRecords  PatrolRecord[]
+
+  @@map("companies")
+}
+
+model Unit {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String
+  address   String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company       Company        @relation(fields: [companyId], references: [id])
+  users         User[]
+  patrolPoints  PatrolPoint[]
+  shifts        Shift[]
+  patrolRecords PatrolRecord[]
+
+  @@map("units")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  companyId    String?
+  unitId       String?
+  active       Boolean  @default(true)
+  blocked      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company Company? @relation(fields: [companyId], references: [id])
+  unit    Unit?    @relation(fields: [unitId], references: [id])
+
+  patrolRecords PatrolRecord[] @relation("GuardPatrolRecords")
+  occurrences   Occurrence[]
+  auditLogs     AuditLog[]
+
+  @@map("users")
+}
+
+model PatrolPoint {
+  id            String   @id @default(cuid())
+  unitId        String
+  name          String
+  description   String?
+  latitude      Float
+  longitude     Float
+  radiusMeters  Int      @default(50)
+  order         Int      @default(0)
+  active        Boolean  @default(true)
+  requirePhoto  Boolean  @default(false)
+  createdBy     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  unit          Unit           @relation(fields: [unitId], references: [id])
+  qrCodes       QrCode[]
+  patrolRecords PatrolRecord[]
+  occurrences   Occurrence[]
+
+  @@map("patrol_points")
+}
+
+model QrCode {
+  id            String   @id @default(cuid())
+  patrolPointId String
+  token         String   @unique
+  active        Boolean  @default(true)
+  createdBy     String?
+  createdAt     DateTime @default(now())
+
+  patrolPoint PatrolPoint @relation(fields: [patrolPointId], references: [id])
+
+  @@map("qr_codes")
+}
+
+model PatrolRecord {
+  id            String       @id @default(cuid())
+  companyId     String
+  unitId        String
+  guardId       String
+  patrolPointId String
+  qrCodeToken   String
+  capturedLat   Float
+  capturedLng   Float
+  pointLat      Float
+  pointLng      Float
+  distanceMeters Float
+  gpsAccuracy   Float?
+  device        String?
+  userAgent     String?
+  ip            String?
+  status        PatrolStatus
+  createdAt     DateTime     @default(now())
+
+  company     Company     @relation(fields: [companyId], references: [id])
+  unit        Unit        @relation(fields: [unitId], references: [id])
+  guard       User        @relation("GuardPatrolRecords", fields: [guardId], references: [id])
+  patrolPoint PatrolPoint @relation(fields: [patrolPointId], references: [id])
+
+  @@index([guardId, patrolPointId, createdAt])
+  @@map("patrol_records")
+}
+
+model Occurrence {
+  id            String   @id @default(cuid())
+  guardId       String
+  patrolPointId String?
+  category      String
+  description   String
+  photoUrl      String?
+  latitude      Float?
+  longitude     Float?
+  createdAt     DateTime @default(now())
+
+  guard       User         @relation(fields: [guardId], references: [id])
+  patrolPoint PatrolPoint? @relation(fields: [patrolPointId], references: [id])
+
+  @@map("occurrences")
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  action       String
+  ipAddress    String?
+  previousData Json?
+  newData      Json?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model Shift {
+  id        String   @id @default(cuid())
+  unitId    String
+  name      String
+  startTime String
+  endTime   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  unit Unit @relation(fields: [unitId], references: [id])
+
+  @@map("shifts")
+}
